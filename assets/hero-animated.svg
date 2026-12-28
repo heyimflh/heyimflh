@@ -1,0 +1,331 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Fakhri Abdullah — Informatics Student, Frontend Developer, Digital Product Builder. Build. Learn. Innovate.">
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="2" y="2" width="1196" height="396" rx="18"/>
+    </clipPath>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050912"/>
+      <stop offset="48%" stop-color="#0B1220"/>
+      <stop offset="100%" stop-color="#0E1A2B"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.75">
+        <animate attributeName="stop-color" values="#2DD4BF;#4ADE80;#38BDF8;#818CF8;#2DD4BF" dur="10s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#4ADE80" stop-opacity="0.32">
+        <animate attributeName="stop-color" values="#4ADE80;#38BDF8;#2DD4BF;#4ADE80" dur="10s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.70">
+        <animate attributeName="stop-color" values="#38BDF8;#818CF8;#2DD4BF;#4ADE80;#38BDF8" dur="10s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="200%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="35%" stop-color="#E2FBF6"/>
+      <stop offset="50%" stop-color="#2DD4BF"/>
+      <stop offset="65%" stop-color="#4ADE80"/>
+      <stop offset="80%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-0.9 0;0.9 0;-0.9 0" dur="9s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="ribbon1" x1="0%" y1="0%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#2DD4BF" stop-opacity="0.52"/>
+      <stop offset="65%" stop-color="#4ADE80" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="ribbon2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4ADE80" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="70%" stop-color="#818CF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="ribbon3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#4ADE80" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="blobTeal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#0D9488" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobEmerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4ADE80" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#10B981" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="meteorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#2DD4BF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#94A3B8" opacity="0.14"/>
+    </pattern>
+    <linearGradient id="leftScrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050912" stop-opacity="0.72"/>
+      <stop offset="52%" stop-color="#070C17" stop-opacity="0.54"/>
+      <stop offset="76%" stop-color="#0B1220" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="softShine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E2FBF6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="auroraBlur" x="-30%" y="-40%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="btnGlow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      @keyframes role1 {
+        0%, 21% { opacity: 1; transform: translateY(0px); }
+        25%, 96% { opacity: 0; transform: translateY(-6px); }
+        100% { opacity: 1; transform: translateY(0px); }
+      }
+      @keyframes role2 {
+        0%, 23% { opacity: 0; transform: translateY(6px); }
+        27%, 46% { opacity: 1; transform: translateY(0px); }
+        50%, 100% { opacity: 0; transform: translateY(-6px); }
+      }
+      @keyframes role3 {
+        0%, 48% { opacity: 0; transform: translateY(6px); }
+        52%, 71% { opacity: 1; transform: translateY(0px); }
+        75%, 100% { opacity: 0; transform: translateY(-6px); }
+      }
+      @keyframes role4 {
+        0%, 73% { opacity: 0; transform: translateY(6px); }
+        77%, 96% { opacity: 1; transform: translateY(0px); }
+        100% { opacity: 0; transform: translateY(-6px); }
+      }
+      @keyframes orbitSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes orbitSpinRev {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes floatY {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-7px); }
+      }
+      @keyframes floatY2 {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(6px); }
+      }
+      @keyframes pulseBeacon {
+        0% { transform: scale(0.9); opacity: 0.9; }
+        70% { transform: scale(2.4); opacity: 0; }
+        100% { transform: scale(2.4); opacity: 0; }
+      }
+      @keyframes blinkCursor {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes sweepShine {
+        0% { transform: translateX(-300px); opacity: 0; }
+        25% { opacity: 0.75; }
+        65% { opacity: 0.55; }
+        100% { transform: translateX(1480px); opacity: 0; }
+      }
+      .r1 { animation: role1 12s ease-in-out infinite; }
+      .r2 { animation: role2 12s ease-in-out infinite; }
+      .r3 { animation: role3 12s ease-in-out infinite; }
+      .r4 { animation: role4 12s ease-in-out infinite; }
+      .orbit1 { transform-origin: 965px 195px; animation: orbitSpin 28s linear infinite; }
+      .orbit2 { transform-origin: 965px 195px; animation: orbitSpinRev 20s linear infinite; }
+      .orbit3 { transform-origin: 965px 195px; animation: orbitSpin 40s linear infinite; }
+      .floatA { animation: floatY 5.6s ease-in-out infinite; }
+      .floatB { animation: floatY2 6.8s ease-in-out infinite; }
+      .beacon { transform-origin: 83px 68px; animation: pulseBeacon 2.2s ease-out infinite; }
+      .cursor { animation: blinkCursor 1s steps(1) infinite; }
+      .shine { animation: sweepShine 8.5s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Base obsidian night sky -->
+    <rect x="0" y="0" width="1200" height="400" fill="url(#bgGrad)"/>
+    <rect x="0" y="0" width="1200" height="400" fill="url(#dotGrid)"/>
+
+    <!-- Drifting atmospheric aurora ambient blobs -->
+    <ellipse cx="900" cy="120" rx="340" ry="180" fill="url(#blobTeal)">
+      <animate attributeName="cx" values="880;980;840;880" dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="120;155;95;120" dur="12s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="1050" cy="240" rx="280" ry="165" fill="url(#blobEmerald)">
+      <animate attributeName="cx" values="1040;920;1090;1040" dur="16s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="240;185;265;240" dur="13s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="640" cy="300" rx="260" ry="150" fill="url(#blobViolet)">
+      <animate attributeName="cx" values="640;740;560;640" dur="18s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Morphing silk aurora curtains (60 FPS smooth vector waves) -->
+    <g filter="url(#auroraBlur)">
+      <path fill="url(#ribbon1)">
+        <animate attributeName="d" dur="11s" repeatCount="indefinite"
+          values="M260,340 C480,290 660,115 900,150 C1040,170 1130,65 1240,80 L1240,260 C1070,220 930,310 740,275 C560,242 400,370 260,380 Z;
+                  M260,310 C500,200 680,210 920,105 C1060,45 1140,130 1240,100 L1240,285 C1080,255 940,220 750,295 C570,365 400,345 260,355 Z;
+                  M260,340 C480,290 660,115 900,150 C1040,170 1130,65 1240,80 L1240,260 C1070,220 930,310 740,275 C560,242 400,370 260,380 Z"/>
+      </path>
+      <path fill="url(#ribbon2)">
+        <animate attributeName="d" dur="14s" repeatCount="indefinite"
+          values="M380,90 C580,190 780,60 990,190 C1100,255 1160,160 1240,175 L1240,340 C1050,320 880,190 690,235 C520,275 430,170 380,160 Z;
+                  M380,130 C590,60 790,215 1000,130 C1110,85 1170,210 1240,140 L1240,315 C1060,260 880,290 700,190 C530,98 430,210 380,200 Z;
+                  M380,90 C580,190 780,60 990,190 C1100,255 1160,160 1240,175 L1240,340 C1050,320 880,190 690,235 C520,275 430,170 380,160 Z"/>
+      </path>
+      <path fill="url(#ribbon3)">
+        <animate attributeName="d" dur="9s" repeatCount="indefinite"
+          values="M0,370 Q320,315 620,355 T1220,325 L1220,400 L0,400 Z;
+                  M0,345 Q320,375 620,325 T1220,355 L1220,400 L0,400 Z;
+                  M0,370 Q320,315 620,355 T1220,325 L1220,400 L0,400 Z"/>
+      </path>
+    </g>
+
+    <!-- Delicate architectural wave lines -->
+    <path fill="none" stroke="#2DD4BF" stroke-opacity="0.18" stroke-width="1.2">
+      <animate attributeName="d" dur="11s" repeatCount="indefinite"
+        values="M420,350 C620,305 780,145 1000,165 C1100,175 1160,105 1220,115;
+                M420,320 C620,230 780,230 1000,125 C1100,82 1160,155 1220,130;
+                M420,350 C620,305 780,145 1000,165 C1100,175 1160,105 1220,115"/>
+    </path>
+
+    <!-- Twinkling starfield & drifting bokeh -->
+    <circle cx="48" cy="54" r="1.3" fill="#2DD4BF" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.2s" begin="0.0s" repeatCount="indefinite"/></circle><circle cx="112" cy="92" r="1.0" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.1s" begin="0.9s" repeatCount="indefinite"/></circle><circle cx="186" cy="44" r="1.6" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="2.9s" begin="1.8s" repeatCount="indefinite"/></circle><circle cx="264" cy="78" r="1.1" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.7s" begin="2.5s" repeatCount="indefinite"/></circle><circle cx="340" cy="36" r="1.4" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.5s" begin="0.4s" repeatCount="indefinite"/></circle><circle cx="425" cy="62" r="0.9" fill="#2DD4BF" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.4s" begin="1.2s" repeatCount="indefinite"/></circle><circle cx="508" cy="42" r="1.5" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.8s" begin="2.9s" repeatCount="indefinite"/></circle><circle cx="585" cy="84" r="1.1" fill="#4ADE80" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.2s" begin="1.6s" repeatCount="indefinite"/></circle><circle cx="660" cy="48" r="1.8" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.0s" begin="0.2s" repeatCount="indefinite"/></circle><circle cx="728" cy="110" r="1.2" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.9s" begin="2.1s" repeatCount="indefinite"/></circle><circle cx="795" cy="58" r="1.4" fill="#2DD4BF" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.3s" begin="1.0s" repeatCount="indefinite"/></circle><circle cx="842" cy="148" r="1.0" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.4s" begin="2.7s" repeatCount="indefinite"/></circle><circle cx="912" cy="42" r="1.7" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="2.8s" begin="0.6s" repeatCount="indefinite"/></circle><circle cx="976" cy="86" r="1.2" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.6s" begin="1.9s" repeatCount="indefinite"/></circle><circle cx="1052" cy="48" r="1.5" fill="#4ADE80" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.0s" begin="2.4s" repeatCount="indefinite"/></circle><circle cx="1128" cy="74" r="1.3" fill="#2DD4BF" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.1s" begin="1.3s" repeatCount="indefinite"/></circle><circle cx="1162" cy="156" r="1.1" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.8s" begin="0.5s" repeatCount="indefinite"/></circle><circle cx="1092" cy="312" r="1.2" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.3s" begin="2.2s" repeatCount="indefinite"/></circle><circle cx="762" cy="334" r="1.1" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.5s" begin="1.4s" repeatCount="indefinite"/></circle><circle cx="618" cy="348" r="1.3" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.0s" begin="0.8s" repeatCount="indefinite"/></circle><circle cx="482" cy="352" r="1.0" fill="#2DD4BF" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.2s" begin="2.6s" repeatCount="indefinite"/></circle><circle cx="124" cy="332" r="1.2" fill="#4ADE80" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.9s" begin="1.7s" repeatCount="indefinite"/></circle><circle cx="58" cy="284" r="1.0" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.2s" begin="0.3s" repeatCount="indefinite"/></circle><circle cx="710" cy="204" r="1.3" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.4s" begin="2.0s" repeatCount="indefinite"/></circle><circle cx="828" cy="264" r="1.1" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.7s" begin="1.1s" repeatCount="indefinite"/></circle><circle cx="952" cy="326" r="1.4" fill="#2DD4BF" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.0s" begin="0.1s" repeatCount="indefinite"/></circle><circle cx="1024" cy="256" r="1.0" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.5s" begin="2.8s" repeatCount="indefinite"/></circle><circle cx="1142" cy="248" r="1.5" fill="#F1F5F9" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.3s" begin="1.5s" repeatCount="indefinite"/></circle>
+    <circle cx="760" cy="120" r="4.5" fill="#2DD4BF" opacity="0.32" filter="url(#softGlow)"><animate attributeName="cy" values="120;102;132;120" dur="8s" begin="0s" repeatCount="indefinite"/><animate attributeName="cx" values="760;772;752;760" dur="10s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.20;0.58;0.20" dur="7s" begin="0s" repeatCount="indefinite"/></circle><circle cx="845" cy="290" r="3.2" fill="#4ADE80" opacity="0.32" filter="url(#softGlow)"><animate attributeName="cy" values="290;272;302;290" dur="9s" begin="1.5s" repeatCount="indefinite"/><animate attributeName="cx" values="845;857;837;845" dur="11s" begin="1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.20;0.58;0.20" dur="8s" begin="1.5s" repeatCount="indefinite"/></circle><circle cx="960" cy="88" r="5.2" fill="#38BDF8" opacity="0.32" filter="url(#softGlow)"><animate attributeName="cy" values="88;70;100;88" dur="10s" begin="2.2s" repeatCount="indefinite"/><animate attributeName="cx" values="960;972;952;960" dur="12s" begin="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.20;0.58;0.20" dur="9s" begin="2.2s" repeatCount="indefinite"/></circle><circle cx="1080" cy="175" r="4.0" fill="#4ADE80" opacity="0.32" filter="url(#softGlow)"><animate attributeName="cy" values="175;157;187;175" dur="7.5s" begin="0.7s" repeatCount="indefinite"/><animate attributeName="cx" values="1080;1092;1072;1080" dur="9.5s" begin="0.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.20;0.58;0.20" dur="6.5s" begin="0.7s" repeatCount="indefinite"/></circle><circle cx="695" cy="260" r="3.0" fill="#2DD4BF" opacity="0.32" filter="url(#softGlow)"><animate attributeName="cy" values="260;242;272;260" dur="8.5s" begin="3.1s" repeatCount="indefinite"/><animate attributeName="cx" values="695;707;687;695" dur="10.5s" begin="3.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.20;0.58;0.20" dur="7.5s" begin="3.1s" repeatCount="indefinite"/></circle><circle cx="1125" cy="295" r="3.8" fill="#818CF8" opacity="0.32" filter="url(#softGlow)"><animate attributeName="cy" values="295;277;307;295" dur="9.5s" begin="1.8s" repeatCount="indefinite"/><animate attributeName="cx" values="1125;1137;1117;1125" dur="11.5s" begin="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.20;0.58;0.20" dur="8.5s" begin="1.8s" repeatCount="indefinite"/></circle>
+
+    <!-- Subtle shooting meteor gliding across upper sky -->
+    <g opacity="0">
+      <line x1="-110" y1="0" x2="0" y2="0" stroke="url(#meteorGrad)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="2.2" fill="#FFFFFF"/>
+      <animateTransform attributeName="transform" type="translate"
+        values="260,30; 940,185; 940,185" keyTimes="0;0.14;1" dur="7.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.95;0;0" keyTimes="0;0.05;0.14;1" dur="7.5s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Smooth horizontal dark readability scrim (zero vertical seam!) -->
+    <rect x="0" y="0" width="900" height="400" fill="url(#leftScrim)"/>
+
+    <!-- RIGHT SIDE: Animated Orbital Tech Constellation & Floating Glass Pills -->
+    <g opacity="0.96">
+      <!-- Outer precision orbital rings -->
+      <circle cx="965" cy="195" r="142" fill="none" stroke="#2DD4BF" stroke-opacity="0.16" stroke-width="1"/>
+      <g class="orbit3">
+        <circle cx="965" cy="195" r="126" fill="none" stroke="#2DD4BF" stroke-opacity="0.30" stroke-width="1.2" stroke-dasharray="6 10"/>
+        <circle cx="1091" cy="195" r="4" fill="#2DD4BF" filter="url(#softGlow)"/>
+        <circle cx="839" cy="195" r="3" fill="#4ADE80"/>
+      </g>
+      <g class="orbit2">
+        <circle cx="965" cy="195" r="94" fill="none" stroke="#4ADE80" stroke-opacity="0.36" stroke-width="1.3" stroke-dasharray="14 8"/>
+        <circle cx="965" cy="101" r="4.2" fill="#4ADE80" filter="url(#softGlow)"/>
+        <circle cx="965" cy="289" r="3" fill="#38BDF8"/>
+      </g>
+      <g class="orbit1">
+        <circle cx="965" cy="195" r="62" fill="none" stroke="#38BDF8" stroke-opacity="0.34" stroke-width="1" stroke-dasharray="3 6"/>
+        <circle cx="1027" cy="195" r="3.2" fill="#F1F5F9"/>
+      </g>
+
+      <!-- Glowing central core emblem: stylized </> code glyph -->
+      <circle cx="965" cy="195" r="42" fill="#0B1325" fill-opacity="0.90" stroke="url(#borderGrad)" stroke-width="1.6"/>
+      <circle cx="965" cy="195" r="42" fill="#2DD4BF" opacity="0.06">
+        <animate attributeName="opacity" values="0.04;0.14;0.04" dur="3.5s" repeatCount="indefinite"/>
+      </circle>
+      <text x="965" y="203" text-anchor="middle" class="mono" font-size="24" font-weight="700" fill="#2DD4BF" filter="url(#btnGlow)">&lt;/&gt;</text>
+
+      <!-- Floating Glass Pill 1: SEFEST '26 -->
+      <g class="floatA">
+        <rect x="782" y="72" width="168" height="38" rx="10" fill="#0D1628" fill-opacity="0.88" stroke="#FBBF24" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="801" cy="91" r="4.5" fill="#FBBF24"/>
+        <text x="814" y="88" class="mono" font-size="9" fill="#FBBF24" font-weight="700" letter-spacing="0.8">SEFEST 2026</text>
+        <text x="814" y="101" class="sans" font-size="10.5" fill="#E5E7EB" font-weight="600">1st Place · SIAGA</text>
+      </g>
+
+      <!-- Floating Glass Pill 2: SIC8 Indonesia -->
+      <g class="floatB">
+        <rect x="978" y="286" width="176" height="38" rx="10" fill="#0D1628" fill-opacity="0.88" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="997" cy="305" r="4.5" fill="#2DD4BF"/>
+        <text x="1010" y="302" class="mono" font-size="9" fill="#2DD4BF" font-weight="700" letter-spacing="0.8">SIC8 INDONESIA</text>
+        <text x="1010" y="315" class="sans" font-size="10.5" fill="#E5E7EB" font-weight="600">Samsung Innovation</text>
+      </g>
+
+      <!-- Floating Glass Pill 3: UNS -->
+      <g class="floatA">
+        <rect x="996" y="76" width="150" height="34" rx="10" fill="#0D1628" fill-opacity="0.84" stroke="#4ADE80" stroke-opacity="0.38" stroke-width="1"/>
+        <circle cx="1014" cy="93" r="3.8" fill="#4ADE80"/>
+        <text x="1026" y="97" class="mono" font-size="10" fill="#E5E7EB" font-weight="600">UNS · Informatics</text>
+      </g>
+
+      <!-- Floating Glass Pill 4: Stack pulse -->
+      <g class="floatB">
+        <rect x="780" y="294" width="148" height="34" rx="10" fill="#0D1628" fill-opacity="0.84" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1"/>
+        <text x="854" y="315" text-anchor="middle" class="mono" font-size="10" fill="#38BDF8" font-weight="600">40 Public Repos</text>
+      </g>
+    </g>
+
+    <!-- Diagonal subtle glass sheen sweep -->
+    <polygon class="shine" points="-160,0 -20,0 160,400 20,400" fill="url(#softShine)"/>
+
+    <!-- LEFT SIDE: Crisp Hero Identity Lockup -->
+    <g>
+      <!-- Status Beacon Pill -->
+      <rect x="64" y="52" width="224" height="32" rx="16" fill="#0D1B2A" fill-opacity="0.88" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="1"/>
+      <circle class="beacon" cx="83" cy="68" r="4.5" fill="#4ADE80"/>
+      <circle cx="83" cy="68" r="4.2" fill="#4ADE80"/>
+      <text x="98" y="72" class="mono" font-size="10.5" font-weight="700" fill="#4ADE80" letter-spacing="1.2">OPEN TO COLLABORATE</text>
+
+      <!-- Display Name with Animated Aurora Gradient Shimmer -->
+      <text x="64" y="156" class="sans" font-size="60" font-weight="800" letter-spacing="-1.2" fill="url(#nameGrad)">Fakhri Abdullah</text>
+
+      <!-- Animated Accent Bar -->
+      <rect x="64" y="176" width="92" height="4" rx="2" fill="url(#borderGrad)">
+        <animate attributeName="width" values="72;136;72" dur="5.5s" repeatCount="indefinite"/>
+      </rect>
+      <circle cx="212" cy="178" r="2.8" fill="#4ADE80">
+        <animate attributeName="cx" values="148;212;148" dur="5.5s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Smooth Cycling Role Subtitle -->
+      <g>
+        <text x="64" y="218" class="mono" font-size="19" fill="#2DD4BF" font-weight="700">&gt;_</text>
+        <text x="98" y="218" class="sans r1" font-size="22" font-weight="600" fill="#F1F5F9">Informatics Student @ UNS</text>
+        <text x="98" y="218" class="sans r2" font-size="22" font-weight="600" fill="#F1F5F9" opacity="0">Frontend Developer &amp; UI Engineer</text>
+        <text x="98" y="218" class="sans r3" font-size="22" font-weight="600" fill="#F1F5F9" opacity="0">Digital Product Builder</text>
+        <text x="98" y="218" class="sans r4" font-size="22" font-weight="600" fill="#F1F5F9" opacity="0">Exploring AI · IoT · Cybersecurity</text>
+      </g>
+
+      <!-- Supporting Statement -->
+      <text x="64" y="258" class="sans" font-size="15.5" fill="#94A3B8">Exploring technology, developing ideas, and building</text>
+      <text x="64" y="280" class="sans" font-size="15.5" fill="#94A3B8">meaningful digital products that feel crisp &amp; alive.</text>
+
+      <!-- Bottom Identity Strip -->
+      <line x1="64" y1="316" x2="680" y2="316" stroke="#1E293B" stroke-width="1"/>
+      <text x="64" y="346" class="mono" font-size="12.5" font-weight="700" fill="#2DD4BF" letter-spacing="2.4">BUILD. LEARN. INNOVATE.</text>
+      <rect x="292" y="334" width="7" height="15" rx="1" fill="#4ADE80" class="cursor"/>
+      <text x="322" y="346" class="mono" font-size="11.5" fill="#64748B">@heyimflh  ·  Jakarta, Indonesia</text>
+    </g>
+
+    <!-- Bottom animated energy progress bar -->
+    <rect x="0" y="395" width="1200" height="5" fill="#0F172A"/>
+    <rect x="0" y="395" width="320" height="5" fill="url(#borderGrad)">
+      <animate attributeName="x" values="-320;1200" dur="4.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Crisp outer glowing Midnight Aurora rounded border -->
+  <rect x="1.5" y="1.5" width="1197" height="397" rx="18" fill="none" stroke="url(#borderGrad)" stroke-width="2"/>
+</svg>

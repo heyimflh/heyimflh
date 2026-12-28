@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 56" width="218" height="56" role="img" aria-label="LinkedIn — muhammad-fakhri">
+  <defs>
+    <linearGradient id="btBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1325"/><stop offset="100%" stop-color="#111C33"/>
+    </linearGradient>
+    <linearGradient id="btGlint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E2FBF6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="btClip"><rect x="1" y="1" width="216" height="54" rx="12"/></clipPath>
+    <style>
+      @keyframes btShine { 0% { transform: translateX(-90px); opacity:0; } 30% { opacity:0.8; } 62% { opacity:0; } 100% { transform: translateX(320px); opacity:0; } }
+      .bsh { animation: btShine 6.5s ease-in-out infinite; }
+    </style>
+  </defs>
+  <g clip-path="url(#btClip)">
+    <rect x="0" y="0" width="218" height="56" fill="url(#btBg)"/>
+    <circle cx="30" cy="28" r="16" fill="#38BDF8" opacity="0.14"/>
+    <g transform="translate(30,28)"><rect x="-8" y="-8" width="16" height="16" rx="3" fill="#38BDF8"/><text x="0" y="4.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="800" fill="#081220">in</text></g>
+    <text x="58" y="25" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F1F5F9">LinkedIn</text>
+    <text x="58" y="41" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#38BDF8">muhammad-fakhri</text>
+    <text x="200" y="33" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#38BDF8">↗</text>
+    <polygon class="bsh" points="-40,0 14,0 42,56 -12,56" fill="url(#btGlint)"/>
+  </g>
+  <rect x="1" y="1" width="216" height="54" rx="12" fill="none" stroke="#38BDF8" stroke-opacity="0.58" stroke-width="1.3"/>
+</svg>

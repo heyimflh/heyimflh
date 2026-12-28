@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 232" width="1200" height="232" role="img" aria-label="GitHub Telemetry Deck showing 339 contributions, 40 public repositories, 105 active days, and repository language mix">
+  <defs>
+    <linearGradient id="tdBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060B16"/>
+      <stop offset="100%" stop-color="#0B1325"/>
+    </linearGradient>
+    <linearGradient id="tdBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#4ADE80" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.55"/>
+    </linearGradient>
+    <clipPath id="tdClip"><rect x="1.5" y="1.5" width="1197" height="229" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#tdClip)">
+    <rect x="0" y="0" width="1200" height="232" fill="url(#tdBg)"/>
+
+    <!-- Card 1: Contributions -->
+    <rect x="24" y="22" width="234" height="188" rx="14" fill="#0C1526" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1.2"/>
+    <text x="48" y="50" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#2DD4BF" letter-spacing="1.4">PUBLIC CONTR. · 1Y</text>
+    <text x="48" y="106" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="48" font-weight="800" fill="#F1F5F9">339</text>
+    <text x="48" y="128" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#94A3B8">Dec 2025 – Dec 2026</text>
+    <rect x="48" y="184" width="8" height="14" rx="3" fill="#2DD4BF" opacity="0.82"><animate attributeName="height" values="14;8;14" dur="1.80s" repeatCount="indefinite"/><animate attributeName="y" values="184;190;184" dur="1.80s" repeatCount="indefinite"/></rect><rect x="62" y="174" width="8" height="24" rx="3" fill="#2DD4BF" opacity="0.82"><animate attributeName="height" values="24;21;24" dur="2.15s" repeatCount="indefinite"/><animate attributeName="y" values="174;177;174" dur="2.15s" repeatCount="indefinite"/></rect><rect x="76" y="180" width="8" height="18" rx="3" fill="#2DD4BF" opacity="0.82"><animate attributeName="height" values="18;22;18" dur="2.50s" repeatCount="indefinite"/><animate attributeName="y" values="180;176;180" dur="2.50s" repeatCount="indefinite"/></rect><rect x="90" y="168" width="8" height="30" rx="3" fill="#2DD4BF" opacity="0.82"><animate attributeName="height" values="30;20;30" dur="2.85s" repeatCount="indefinite"/><animate attributeName="y" values="168;178;168" dur="2.85s" repeatCount="indefinite"/></rect><rect x="104" y="176" width="8" height="22" rx="3" fill="#2DD4BF" opacity="0.82"><animate attributeName="height" values="22;19;22" dur="1.80s" repeatCount="indefinite"/><animate attributeName="y" values="176;179;176" dur="1.80s" repeatCount="indefinite"/></rect><rect x="118" y="164" width="8" height="34" rx="3" fill="#2DD4BF" opacity="0.82"><animate attributeName="height" values="34;38;34" dur="2.15s" repeatCount="indefinite"/><animate attributeName="y" values="164;160;164" dur="2.15s" repeatCount="indefinite"/></rect><rect x="132" y="172" width="8" height="26" rx="3" fill="#2DD4BF" opacity="0.82"><animate attributeName="height" values="26;16;26" dur="2.50s" repeatCount="indefinite"/><animate attributeName="y" values="172;182;172" dur="2.50s" repeatCount="indefinite"/></rect><rect x="146" y="182" width="8" height="16" rx="3" fill="#2DD4BF" opacity="0.82"><animate attributeName="height" values="16;13;16" dur="2.85s" repeatCount="indefinite"/><animate attributeName="y" values="182;185;182" dur="2.85s" repeatCount="indefinite"/></rect><rect x="160" y="170" width="8" height="28" rx="3" fill="#2DD4BF" opacity="0.82"><animate attributeName="height" values="28;32;28" dur="1.80s" repeatCount="indefinite"/><animate attributeName="y" values="170;166;170" dur="1.80s" repeatCount="indefinite"/></rect><rect x="174" y="178" width="8" height="20" rx="3" fill="#2DD4BF" opacity="0.82"><animate attributeName="height" values="20;10;20" dur="2.15s" repeatCount="indefinite"/><animate attributeName="y" values="178;188;178" dur="2.15s" repeatCount="indefinite"/></rect><rect x="188" y="166" width="8" height="32" rx="3" fill="#2DD4BF" opacity="0.82"><animate attributeName="height" values="32;29;32" dur="2.50s" repeatCount="indefinite"/><animate attributeName="y" values="166;169;166" dur="2.50s" repeatCount="indefinite"/></rect><rect x="202" y="174" width="8" height="24" rx="3" fill="#2DD4BF" opacity="0.82"><animate attributeName="height" values="24;28;24" dur="2.85s" repeatCount="indefinite"/><animate attributeName="y" values="174;170;174" dur="2.85s" repeatCount="indefinite"/></rect>
+
+    <!-- Card 2: Public Repos -->
+    <rect x="276" y="22" width="234" height="188" rx="14" fill="#0C1526" stroke="#4ADE80" stroke-opacity="0.35" stroke-width="1.2"/>
+    <text x="300" y="50" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#4ADE80" letter-spacing="1.4">PUBLIC REPOS</text>
+    <text x="300" y="106" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="48" font-weight="800" fill="#F1F5F9">40</text>
+    <text x="300" y="128" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#94A3B8">4 deployed Vercel apps</text>
+    <!-- Mini animated sparkline -->
+    <polyline points="300,192 332,184 364,174 396,178 428,158 460,152 486,142" fill="none" stroke="#4ADE80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="486" cy="142" r="4.5" fill="#4ADE80">
+      <animate attributeName="r" values="3.5;6;3.5" dur="2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Card 3: Consistency -->
+    <rect x="528" y="22" width="234" height="188" rx="14" fill="#0C1526" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2"/>
+    <text x="552" y="50" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#38BDF8" letter-spacing="1.4">ACTIVE CONSISTENCY</text>
+    <text x="552" y="106" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="48" font-weight="800" fill="#F1F5F9">105<tspan font-size="18" fill="#94A3B8"> d</tspan></text>
+    <text x="552" y="128" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#94A3B8">active days in past year</text>
+    <rect x="552" y="152" width="186" height="40" rx="9" fill="#081222" stroke="#1E293B" stroke-width="1"/>
+    <text x="568" y="170" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#64748B">LONGEST STREAK</text>
+    <text x="568" y="185" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#FBBF24">12 consecutive days</text>
+
+    <!-- Card 4: Language Mix (Primary repo language distribution) -->
+    <rect x="780" y="22" width="396" height="188" rx="14" fill="#0C1526" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1.2"/>
+    <text x="802" y="48" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#818CF8" letter-spacing="1.4">PRIMARY REPO LANGUAGES</text>
+    <text x="1156" y="48" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#64748B">34 REPOS</text>
+    
+    <text x="802" y="72" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#E5E7EB" font-weight="600">TypeScript</text>
+    <rect x="892" y="64" width="248" height="9" rx="4.5" fill="#132038"/>
+    <rect x="892" y="64" width="65.6" height="9" rx="4.5" fill="#38BDF8">
+      <animate attributeName="width" values="0;65.6" dur="1.4s" begin="0.00s" fill="freeze"/>
+    </rect>
+    <text x="1152" y="72" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">26%</text>
+    <text x="802" y="96" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#E5E7EB" font-weight="600">HTML</text>
+    <rect x="892" y="88" width="248" height="9" rx="4.5" fill="#132038"/>
+    <rect x="892" y="88" width="65.6" height="9" rx="4.5" fill="#FB923C">
+      <animate attributeName="width" values="0;65.6" dur="1.4s" begin="0.15s" fill="freeze"/>
+    </rect>
+    <text x="1152" y="96" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">26%</text>
+    <text x="802" y="120" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#E5E7EB" font-weight="600">C</text>
+    <rect x="892" y="112" width="248" height="9" rx="4.5" fill="#132038"/>
+    <rect x="892" y="112" width="43.8" height="9" rx="4.5" fill="#A78BFA">
+      <animate attributeName="width" values="0;43.8" dur="1.4s" begin="0.30s" fill="freeze"/>
+    </rect>
+    <text x="1152" y="120" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">18%</text>
+    <text x="802" y="144" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#E5E7EB" font-weight="600">Python</text>
+    <rect x="892" y="136" width="248" height="9" rx="4.5" fill="#132038"/>
+    <rect x="892" y="136" width="21.9" height="9" rx="4.5" fill="#4ADE80">
+      <animate attributeName="width" values="0;21.9" dur="1.4s" begin="0.45s" fill="freeze"/>
+    </rect>
+    <text x="1152" y="144" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">9%</text>
+    <text x="802" y="168" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#E5E7EB" font-weight="600">Java</text>
+    <rect x="892" y="160" width="248" height="9" rx="4.5" fill="#132038"/>
+    <rect x="892" y="160" width="21.9" height="9" rx="4.5" fill="#FBBF24">
+      <animate attributeName="width" values="0;21.9" dur="1.4s" begin="0.60s" fill="freeze"/>
+    </rect>
+    <text x="1152" y="168" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">9%</text>
+    <text x="802" y="192" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#E5E7EB" font-weight="600">JS &amp; CSS</text>
+    <rect x="892" y="184" width="248" height="9" rx="4.5" fill="#132038"/>
+    <rect x="892" y="184" width="29.2" height="9" rx="4.5" fill="#2DD4BF">
+      <animate attributeName="width" values="0;29.2" dur="1.4s" begin="0.75s" fill="freeze"/>
+    </rect>
+    <text x="1152" y="192" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">12%</text>
+  </g>
+  <rect x="1.5" y="1.5" width="1197" height="229" rx="16" fill="none" stroke="url(#tdBorder)" stroke-width="1.5"/>
+</svg>
