@@ -24,12 +24,26 @@
 </p>
 
 <p align="center">
-  <img src="./assets/terminal-about.svg" alt="Terminal profile configuration for Muhammad Fakhri Abdullah (@heyimflh) at Universitas Sebelas Maret (UNS)" width="100%">
+  <a href="https://www.linkedin.com/in/muhammad-fakhri-abdullah">
+    <img src="./assets/profile-spotlight.svg" alt="Animated Midnight Aurora developer portrait spotlight for Muhammad Fakhri Abdullah (@heyimflh) — Informatics Student at UNS, Frontend Developer, Digital Product Builder" width="100%">
+  </a>
 </p>
 
 <p align="center">
-  <sub>Informatics student at <b>Universitas Sebelas Maret (UNS)</b>, PSDKU Kebumen — turning ideas into clean interfaces, maintainable software, and meaningful digital products.</sub>
+  <img src="./assets/terminal-about.svg" alt="Terminal profile configuration for Muhammad Fakhri Abdullah (@heyimflh) at Universitas Sebelas Maret (UNS)" width="100%">
 </p>
+
+<details>
+  <summary><sub><b>Expand Interactive Dossier — Bio, Principles &amp; Quick Links</b></sub></summary>
+
+<br>
+
+- **Who I am:** Informatics student at **Universitas Sebelas Maret (UNS)**, PSDKU Kebumen, focused on frontend development, software engineering, and turning ideas into clear, functional digital products.
+- **How I work:** Learn by shipping, keep interfaces calm and legible, write maintainable code, and stay curious across unfamiliar stacks.
+- **Current milestones:** **1st Place — SEFEST 2026** *(SIAGA)* · **Samsung Innovation Campus 2026** *(SIC8 Indonesia — ongoing participant)*.
+- **Quick links:** [GitHub Profile](https://github.com/heyimflh) · [LinkedIn](https://www.linkedin.com/in/muhammad-fakhri-abdullah) · [SIAGA Demo](https://siaga-web.vercel.app/) · [NUSANTARAYA](https://nusantaraya.vercel.app/)
+
+</details>
 
 <br>
 

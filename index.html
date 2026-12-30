@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>heyimflh — Midnight Aurora Interactive Profile</title>
+<style>
+  :root {
+    --bg: #010409;
+    --card: #0d1117;
+    --fg: #e6edf3;
+    --muted: #8d96a0;
+    --border: #30363d;
+    --link: #2dd4bf;
+    --panel: #0b1220;
+    --teal: #2dd4bf;
+    --emerald: #4ade80;
+    --sky: #38bdf8;
+    --gold: #fbbf24;
+  }
+  [data-theme="light"] {
+    --bg: #f6f8fa;
+    --card: #ffffff;
+    --fg: #1f2328;
+    --muted: #656d76;
+    --border: #d0d7de;
+    --link: #0969da;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 14px 56px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    background: var(--bg);
+    color: var(--fg);
+    transition: background .3s ease, color .3s ease;
+  }
+  .topbar {
+    max-width: 896px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .theme-btn {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--fg);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+    transition: border-color .2s, transform .2s;
+  }
+  .theme-btn:hover { border-color: var(--teal); transform: translateY(-1px); }
+  .readme-card {
+    max-width: 896px;
+    margin: 0 auto;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    transition: background .3s ease, border-color .3s ease;
+  }
+  @media (max-width: 680px) {
+    body { padding: 10px 6px 36px; }
+    .readme-card { padding: 12px; }
+  }
+  p { margin: 0 0 10px; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; vertical-align: middle; }
+  sub { font-size: 82%; color: var(--muted); }
+  details {
+    margin: 8px 0 6px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(13, 21, 38, .35);
+  }
+  [data-theme="light"] details { background: #f6f8fa; }
+  details summary { cursor: pointer; list-style-position: inside; }
+  details ul { margin: 10px 0 4px; padding-left: 20px; font-size: 13.5px; }
+
+  /* ===== INTERACTIVE MAGNETIC DEVELOPER PASS CARD ===== */
+  .pass-stage {
+    perspective: 1200px;
+    margin: 8px 0 12px;
+  }
+  .pass-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 26px 26px 24px 30px;
+    border-radius: 18px;
+    background:
+      radial-gradient(600px circle at var(--mx, 78%) var(--my, 45%), rgba(45, 212, 191, .16), transparent 55%),
+      linear-gradient(135deg, #050912 0%, #0b1220 55%, #0d192b 100%);
+    border: 1.5px solid rgba(45, 212, 191, .42);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .05);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+    transition: transform .18s cubic-bezier(.22, 1, .36, 1), border-color .25s ease, box-shadow .25s ease;
+    overflow: hidden;
+    color: #f8fafc;
+  }
+  .pass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(148, 163, 184, .14) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+  .pass-card:hover {
+    border-color: rgba(74, 222, 128, .68);
+    box-shadow: 0 28px 72px rgba(0, 0, 0, .58), 0 0 42px rgba(45, 212, 191, .14);
+  }
+  @media (max-width: 720px) {
+    .pass-card { grid-template-columns: 1fr; padding: 20px; }
+  }
+  .pass-left { position: relative; z-index: 2; transform: translateZ(18px); }
+  .pass-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 12px; border-radius: 999px;
+    font-family: "Cascadia Code", ui-monospace, monospace;
+    font-size: 10px; font-weight: 700; letter-spacing: .09em;
+    border: 1px solid rgba(74, 222, 128, .48);
+    background: #0d1b2a; color: var(--emerald);
+  }
+  .pill.muted { border-color: #1e293b; background: #0d1628; color: #94a3b8; }
+  .dot-live {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, .7);
+    animation: pulseLive 2s infinite;
+  }
+  @keyframes pulseLive {
+    70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  }
+  .pass-name {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 29px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: #f8fafc;
+  }
+  .accent-bar {
+    width: 84px; height: 3.5px; border-radius: 2px; margin: 10px 0 12px;
+    background: linear-gradient(90deg, var(--teal), var(--emerald), var(--sky));
+  }
+  .pass-role {
+    font-size: 13px; font-weight: 600; color: var(--teal); margin-bottom: 10px;
+  }
+  .pass-quote {
+    font-size: 13px; color: #cbd5e1; margin: 0 0 16px; max-width: 440px;
+  }
+  .mini-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+  }
+  @media (max-width: 520px) { .mini-grid { grid-template-columns: 1fr; } }
+  .mini-box {
+    padding: 9px 10px; border-radius: 10px;
+    background: rgba(13, 22, 40, .92);
+    border: 1px solid rgba(45, 212, 191, .28);
+  }
+  .mini-box.gold { border-color: rgba(251, 191, 36, .32); }
+  .mini-box.green { border-color: rgba(74, 222, 128, .32); }
+  .mini-k {
+    font-family: "Cascadia Code", ui-monospace, monospace;
+    font-size: 8.5px; font-weight: 700; letter-spacing: .1em; color: var(--teal);
+  }
+  .mini-box.gold .mini-k { color: var(--gold); }
+  .mini-box.green .mini-k { color: var(--emerald); }
+  .mini-v { font-size: 12px; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+  .mini-s { font-family: "Cascadia Code", ui-monospace, monospace; font-size: 9px; color: #94a3b8; }
+
+  .mode-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding-top: 10px; border-top: 1px solid #1e293b;
+  }
+  .mode-label {
+    font-family: "Cascadia Code", ui-monospace, monospace;
+    font-size: 9.5px; color: #64748b; margin-right: 4px; letter-spacing: .08em;
+  }
+  .mode-btn {
+    cursor: pointer;
+    border: 1px solid #1e293b;
+    background: #091325;
+    color: #94a3b8;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-family: "Cascadia Code", ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    transition: all .2s ease;
+  }
+  .mode-btn:hover { color: #f8fafc; border-color: var(--teal); }
+  .mode-btn.active {
+    color: #06131f;
+    background: linear-gradient(90deg, var(--teal), var(--emerald));
+    border-color: transparent;
+    box-shadow: 0 0 18px rgba(45, 212, 191, .35);
+  }
+
+  /* ===== INTERACTIVE CANVAS PORTRAIT ===== */
+  .portrait-wrap {
+    position: relative;
+    z-index: 2;
+    justify-self: center;
+    width: 100%;
+    max-width: 286px;
+    aspect-ratio: 560 / 610;
+    border-radius: 16px;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--teal), var(--emerald), var(--sky), #818cf8);
+    box-shadow: 0 0 36px rgba(45, 212, 191, .22);
+    transform: translateZ(34px) translate(var(--px, 0px), var(--py, 0px));
+    transition: transform .15s ease-out, box-shadow .25s ease;
+    cursor: crosshair;
+  }
+  .portrait-wrap:hover {
+    box-shadow: 0 0 48px rgba(74, 222, 128, .34), 0 16px 32px rgba(0, 0, 0, .48);
+  }
+  .portrait-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #060b14;
+  }
+  #portraitCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .hud-top, .hud-bot {
+    position: absolute; left: 10px; right: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .hud-top { top: 10px; }
+  .hud-bot { bottom: 10px; }
+  .hud-chip {
+    padding: 3px 9px; border-radius: 999px;
+    background: rgba(7, 14, 28, .78);
+    border: 1px solid rgba(45, 212, 191, .45);
+    backdrop-filter: blur(6px);
+    font-family: "Cascadia Code", ui-monospace, monospace;
+    font-size: 8.5px; font-weight: 700; letter-spacing: .08em;
+    color: #e2fbf6;
+  }
+  .hud-chip.green { border-color: rgba(74, 222, 128, .55); color: var(--emerald); }
+  .hover-hint {
+    text-align: center;
+    font-family: "Cascadia Code", ui-monospace, monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    margin: 4px 0 14px;
+  }
+  .mag-btn {
+    display: inline-block;
+    transition: transform .18s cubic-bezier(.22, 1, .36, 1);
+  }
+  .connect-row {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 10px 0 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>heyimflh / Interactive Midnight Aurora Companion</span>
+  <button class="theme-btn" id="themeToggle" type="button">Light Mode</button>
+</div>
+
+<article class="readme-card">
+  <p align="center">
+    <img src="./assets/hero-animated.svg" alt="Midnight Aurora animated hero — Fakhri Abdullah" width="100%">
+  </p>
+
+  <p align="center">
+    <sub>
+      <a href="#about-me"><b>01 · About</b></a> &nbsp;&nbsp;•&nbsp;&nbsp;
+      <a href="#selected-works"><b>02 · Projects</b></a> &nbsp;&nbsp;•&nbsp;&nbsp;
+      <a href="#tech-arsenal"><b>03 · Stack</b></a> &nbsp;&nbsp;•&nbsp;&nbsp;
+      <a href="#telemetry--pulse"><b>04 · Telemetry</b></a> &nbsp;&nbsp;•&nbsp;&nbsp;
+      <a href="#exploring--awards"><b>05 · Awards</b></a> &nbsp;&nbsp;•&nbsp;&nbsp;
+      <a href="#connect"><b>06 · Connect</b></a>
+    </sub>
+  </p>
+
+  <p align="center">
+    <img src="./assets/divider-aurora.svg" alt="" width="100%">
+  </p>
+
+  <a id="about-me"></a>
+  <p align="center">
+    <img src="./assets/header-about.svg" alt="01 About Me — Profile, UNS Informatics" width="100%">
+  </p>
+
+  <!-- TRUE INTERACTIVE 3D MAGNETIC + REAL-TIME PIXEL REVEAL PORTRAIT CARD -->
+  <div class="pass-stage">
+    <div class="pass-card" id="passCard">
+      <div class="pass-left">
+        <div class="pass-badges">
+          <span class="pill"><span class="dot-live"></span>DEVELOPER PASS · 2026</span>
+          <span class="pill muted">ID // @HEYIMFLH</span>
+        </div>
+        <h2 class="pass-name">Muhammad Fakhri Abdullah</h2>
+        <div class="accent-bar"></div>
+        <div class="pass-role">Informatics Student · Frontend Developer · Digital Product Builder</div>
+        <p class="pass-quote">“Curious by nature, builder by habit — crafting clean interfaces and practical software that feels calm, sharp, and alive.”</p>
+
+        <div class="mini-grid">
+          <div class="mini-box">
+            <div class="mini-k">BASE &amp; CAMPUS</div>
+            <div class="mini-v">Jakarta &amp; Kebumen</div>
+            <div class="mini-s">UNS · S1 Informatics</div>
+          </div>
+          <div class="mini-box gold">
+            <div class="mini-k">MILESTONES</div>
+            <div class="mini-v">SEFEST '26 · 1st</div>
+            <div class="mini-s">SIC8 Indonesia</div>
+          </div>
+          <div class="mini-box green">
+            <div class="mini-k">WORKFLOW FUEL</div>
+            <div class="mini-v">Coffee &amp; Code</div>
+            <div class="mini-s">Learn by shipping</div>
+          </div>
+        </div>
+
+        <div class="mode-bar" role="tablist" aria-label="Portrait hover effect mode">
+          <span class="mode-label">HOVER FX:</span>
+          <button class="mode-btn active" data-mode="lens" type="button">Pixel Lens</button>
+          <button class="mode-btn" data-mode="wipe" type="button">Scan Wipe</button>
+          <button class="mode-btn" data-mode="ripple" type="button">Magnetic Ripple</button>
+        </div>
+      </div>
+
+      <div class="portrait-wrap" id="portraitWrap" title="Hover & move your cursor across the portrait!">
+        <div class="portrait-inner">
+          <canvas id="portraitCanvas" width="560" height="610" aria-label="Interactive hover portrait transforming between monochrome photo and Midnight Aurora pixel matrix"></canvas>
+          <div class="hud-top">
+            <span class="hud-chip" id="hudMode">HOVER TO DECODE</span>
+          </div>
+          <div class="hud-bot">
+            <span class="hud-chip green">● @heyimflh</span>
+            <span class="hud-chip">112×122 LED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hover-hint">Move your cursor over the portrait above — real-time 60 FPS magnetic tilt &amp; realistic LED pixel reveal (try all 3 modes!).</div>
+
+  <p align="center">
+    <img src="./assets/terminal-about.svg" alt="Terminal profile configuration" width="100%">
+  </p>
+
+  <details>
+    <summary><sub><b>Expand Interactive Dossier — Bio, Principles &amp; Quick Links</b></sub></summary>
+    <ul>
+      <li><b>Who I am:</b> Informatics student at <b>Universitas Sebelas Maret (UNS)</b>, PSDKU Kebumen, focused on frontend development, software engineering, and turning ideas into clear, functional digital products.</li>
+      <li><b>How I work:</b> Learn by shipping, keep interfaces calm and legible, write maintainable code, and stay curious across unfamiliar stacks.</li>
+      <li><b>Current milestones:</b> <b>1st Place — SEFEST 2026</b> <i>(SIAGA)</i> · <b>Samsung Innovation Campus 2026</b> <i>(SIC8 Indonesia — ongoing participant)</i>.</li>
+      <li><b>Quick links:</b> <a href="https://github.com/heyimflh">GitHub Profile</a> · <a href="https://www.linkedin.com/in/muhammad-fakhri-abdullah">LinkedIn</a> · <a href="https://siaga-web.vercel.app/">SIAGA Demo</a> · <a href="https://nusantaraya.vercel.app/">NUSANTARAYA</a></li>
+    </ul>
+  </details>
+
+  <br>
+
+  <a id="selected-works"></a>
+  <p align="center"><img src="./assets/header-works.svg" alt="02 Selected Works" width="100%"></p>
+  <p align="center"><a href="https://siaga-web.vercel.app/"><img src="./assets/projects/siaga-card.png" alt="SIAGA preview" width="100%"></a></p>
+  <p align="center"><sub><b>01 · SIAGA</b> — Aerial geospatial infrastructure inspection B2B platform (<b>1st Place · SEFEST 2026</b>, SDG 9) · React · Vite · Tailwind CSS · Three.js · Mapbox GL JS · <a href="https://github.com/heyimflh/SIAGA-WEB"><b>Repository ↗</b></a> · <a href="https://siaga-web.vercel.app/"><b>Live Demo ↗</b></a></sub></p>
+  <br>
+  <p align="center"><a href="https://nusantaraya.vercel.app/"><img src="./assets/projects/nusantara-card.png" alt="NUSANTARAYA preview" width="100%"></a></p>
+  <p align="center"><sub><b>02 · NUSANTARAYA</b> — Digital exploration &amp; cultural tourism platform across 38 Indonesian provinces · Next.js · React · TypeScript · Tailwind CSS · D3 Geo · TopoJSON · <a href="https://github.com/heyimflh/NUSANTARAYA"><b>Repository ↗</b></a> · <a href="https://nusantaraya.vercel.app/"><b>Live Demo ↗</b></a></sub></p>
+  <br>
+  <p align="center">
+    <a href="https://github.com/heyimflh/KosHub_App"><img src="./assets/projects/koshub-card.svg" alt="KosHub" width="49%"></a>
+    <a href="https://github.com/heyimflh/KELANA"><img src="./assets/projects/kelana-card.svg" alt="KELANA" width="49%"></a>
+  </p>
+  <p align="center"><sub><b>03 · KosHub</b> (Java · Android · Firebase · <a href="https://github.com/heyimflh/KosHub_App">Repo ↗</a>) &nbsp;&nbsp;·&nbsp;&nbsp; <b>04 · KELANA</b> (Python · NumPy · PyProj · pytest · <a href="https://github.com/heyimflh/KELANA">Repo ↗</a>)</sub></p>
+
+  <p align="center"><img src="./assets/divider-aurora.svg" alt="" width="100%"></p>
+
+  <a id="tech-arsenal"></a>
+  <p align="center"><img src="./assets/header-stack.svg" alt="03 Tech Arsenal" width="100%"></p>
+  <p align="center"><img src="./assets/tech-arsenal.svg" alt="Tech Arsenal" width="100%"></p>
+  <br>
+
+  <a id="telemetry--pulse"></a>
+  <p align="center"><img src="./assets/header-telemetry.svg" alt="04 Telemetry and Pulse" width="100%"></p>
+  <p align="center"><img src="./assets/telemetry-deck.svg" alt="GitHub Telemetry Deck" width="100%"></p>
+  <p align="center"><img src="https://streak-stats.demolab.com/?user=heyimflh&amp;hide_border=true&amp;background=0B1220&amp;stroke=1E293B&amp;ring=2DD4BF&amp;fire=4ADE80&amp;currStreakLabel=2DD4BF&amp;sideLabels=94A3B8&amp;dates=64748B&amp;currStreakNum=F1F5F9&amp;sideNums=F1F5F9&amp;border_radius=14&amp;disable_animations=true" alt="Streak Stats" width="66%"></p>
+  <p align="center"><img src="https://github-readme-activity-graph.vercel.app/graph?username=heyimflh&amp;bg_color=0B1220&amp;color=2DD4BF&amp;line=4ADE80&amp;point=F1F5F9&amp;area=true&amp;area_color=14B8A6&amp;hide_border=true&amp;title_color=E5E7EB&amp;radius=14" alt="Contribution Activity Graph" width="100%"></p>
+
+  <p align="center"><img src="./assets/divider-aurora.svg" alt="" width="100%"></p>
+
+  <a id="exploring--awards"></a>
+  <p align="center"><img src="./assets/header-exploring.svg" alt="05 Exploring and Awards" width="100%"></p>
+  <p align="center"><img src="./assets/exploring-radar.svg" alt="Currently Exploring" width="100%"></p>
+  <p align="center"><img src="./assets/achievements-showcase.svg" alt="Achievements" width="100%"></p>
+  <br>
+  <p align="center"><img src="./assets/aurora-loop.gif" alt="Aurora Loop" width="100%"></p>
+  <br>
+
+  <a id="connect"></a>
+  <p align="center"><img src="./assets/header-connect.svg" alt="06 Connect" width="100%"></p>
+  <div class="connect-row">
+    <a class="mag-btn" href="https://github.com/heyimflh"><img src="./assets/btn-github.svg" alt="GitHub" width="174"></a>
+    <a class="mag-btn" href="https://www.linkedin.com/in/muhammad-fakhri-abdullah"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" width="174"></a>
+    <a class="mag-btn" href="https://siaga-web.vercel.app/"><img src="./assets/btn-siaga.svg" alt="SIAGA Demo" width="174"></a>
+    <a class="mag-btn" href="https://nusantaraya.vercel.app/"><img src="./assets/btn-nusantara.svg" alt="NUSANTARAYA" width="174"></a>
+  </div>
+  <p align="center"><sub>Open to collaborating on frontend engineering, software projects, and creative digital builds — <a href="https://github.com/heyimflh">GitHub</a> · <a href="https://www.linkedin.com/in/muhammad-fakhri-abdullah">LinkedIn</a></sub></p>
+  <br>
+  <p align="center"><img src="./assets/footer-aurora.svg" alt="Footer" width="100%"></p>
+</article>
+
+<script>
+(() => {
+  // 1. Light/Dark Theme Switcher
+  const themeBtn = document.getElementById("themeToggle");
+  themeBtn.addEventListener("click", () => {
+    const html = document.documentElement;
+    const isDark = html.getAttribute("data-theme") === "dark";
+    html.setAttribute("data-theme", isDark ? "light" : "dark");
+    themeBtn.textContent = isDark ? "Dark Mode" : "Light Mode";
+  });
+
+  // 2. Magnetic Buttons
+  document.querySelectorAll(".mag-btn").forEach((btn) => {
+    btn.addEventListener("mousemove", (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.28;
+      btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(1.04)`;
+    });
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "translate(0px, 0px) scale(1)";
+    });
+  });
+
+  // 3. Magnetic 3D Tilt Developer Pass + Real-Time Hover Pixel Reveal Canvas
+  const card = document.getElementById("passCard");
+  const wrap = document.getElementById("portraitWrap");
+  const canvas = document.getElementById("portraitCanvas");
+  const ctx = canvas.getContext("2d");
+  const hudMode = document.getElementById("hudMode");
+  const W = canvas.width, H = canvas.height;
+
+  const photoImg = new Image();
+  const pixelImg = new Image();
+  let loaded = 0;
+  const onLoad = () => { loaded++; if (loaded === 2) { samplePixels(); requestAnimationFrame(render); } };
+  photoImg.onload = onLoad;
+  pixelImg.onload = onLoad;
+  photoImg.src = "./assets/portrait-aurora.jpg";
+  pixelImg.src = "./assets/portrait-pixel.jpg";
+
+  // Pre-sample magnetic ripple grid from graded portrait
+  const COLS = 35, ROWS = 38;
+  const cellW = W / COLS, cellH = H / ROWS;
+  let tiles = [];
+  function samplePixels() {
+    const off = document.createElement("canvas");
+    off.width = COLS; off.height = ROWS;
+    const octx = off.getContext("2d");
+    octx.drawImage(pixelImg, 0, 0, COLS, ROWS);
+    const data = octx.getImageData(0, 0, COLS, ROWS).data;
+    tiles = [];
+    for (let y = 0; y < ROWS; y++) {
+      for (let x = 0; x < COLS; x++) {
+        const i = (y * COLS + x) * 4;
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const bx = (x + 0.5) * cellW;
+        const by = (y + 0.5) * cellH;
+        tiles.push({ bx, by, x: bx, y: by, vx: 0, vy: 0, r, g, b, lum: (r + g + b) / 765 });
+      }
+    }
+  }
+
+  let mode = "lens";
+  let hover = false;
+  let pointer = { x: W * 0.5, y: H * 0.45 };
+  let smooth = { x: W * 0.5, y: H * 0.45 };
+  let lensRadius = 0;
+  let wipeProgress = 0;
+  let sparkles = [];
+
+  document.querySelectorAll(".mode-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".mode-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      mode = b.dataset.mode;
+      hudMode.textContent = mode === "lens" ? "PIXEL LENS ACTIVE" : (mode === "wipe" ? "SCAN WIPE READY" : "RIPPLE PHYSICS");
+    });
+  });
+
+  // 3D magnetic card tilt
+  card.addEventListener("mousemove", (e) => {
+    const r = card.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width;
+    const ny = (e.clientY - r.top) / r.height;
+    card.style.setProperty("--mx", `${(nx * 100).toFixed(1)}%`);
+    card.style.setProperty("--my", `${(ny * 100).toFixed(1)}%`);
+    card.style.setProperty("--ry", `${((nx - 0.5) * 9).toFixed(2)}deg`);
+    card.style.setProperty("--rx", `${((0.5 - ny) * 7).toFixed(2)}deg`);
+  });
+  card.addEventListener("mouseleave", () => {
+    card.style.setProperty("--rx", "0deg");
+    card.style.setProperty("--ry", "0deg");
+  });
+
+  // Canvas pointer tracking
+  const setPos = (clientX, clientY) => {
+    const r = wrap.getBoundingClientRect();
+    pointer.x = ((clientX - r.left) / r.width) * W;
+    pointer.y = ((clientY - r.top) / r.height) * H;
+    const px = ((clientX - r.left) / r.width - 0.5) * 10;
+    const py = ((clientY - r.top) / r.height - 0.5) * 10;
+    wrap.style.setProperty("--px", `${px.toFixed(1)}px`);
+    wrap.style.setProperty("--py", `${py.toFixed(1)}px`);
+  };
+  wrap.addEventListener("mouseenter", (e) => {
+    hover = true;
+    setPos(e.clientX, e.clientY);
+    hudMode.textContent = mode === "lens" ? "PIXEL LENS · LIVE" : (mode === "wipe" ? "DECODING MATRIX…" : "MAGNETIC RIPPLE");
+  });
+  wrap.addEventListener("mousemove", (e) => {
+    hover = true;
+    setPos(e.clientX, e.clientY);
+    if (Math.random() < 0.45) {
+      sparkles.push({
+        x: pointer.x + (Math.random() - 0.5) * 40,
+        y: pointer.y + (Math.random() - 0.5) * 40,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: -Math.random() * 1.6 - 0.4,
+        life: 1,
+        size: 2.5 + Math.random() * 3.5,
+        teal: Math.random() < 0.55,
+      });
+    }
+  });
+  wrap.addEventListener("mouseleave", () => {
+    hover = false;
+    wrap.style.setProperty("--px", "0px");
+    wrap.style.setProperty("--py", "0px");
+    hudMode.textContent = "HOVER TO DECODE";
+  });
+
+  function render() {
+    smooth.x += (pointer.x - smooth.x) * 0.16;
+    smooth.y += (pointer.y - smooth.y) * 0.16;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(photoImg, 0, 0, W, H);
+
+    if (mode === "lens") {
+      const targetR = hover ? 158 : 0;
+      lensRadius += (targetR - lensRadius) * 0.14;
+      if (lensRadius > 2) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(smooth.x, smooth.y, lensRadius, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(pixelImg, 0, 0, W, H);
+        ctx.restore();
+
+        // Luminous magnetic lens ring
+        const grad = ctx.createRadialGradient(smooth.x, smooth.y, lensRadius * 0.86, smooth.x, smooth.y, lensRadius + 6);
+        grad.addColorStop(0, "rgba(45,212,191,0)");
+        grad.addColorStop(0.65, "rgba(45,212,191,0.85)");
+        grad.addColorStop(1, "rgba(74,222,128,0)");
+        ctx.beginPath();
+        ctx.arc(smooth.x, smooth.y, lensRadius, 0, Math.PI * 2);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 7;
+        ctx.stroke();
+
+        // Thin precision crosshair ticks on lens
+        ctx.strokeStyle = "rgba(226,251,246,0.75)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(smooth.x, smooth.y, lensRadius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    } else if (mode === "wipe") {
+      const targetW = hover ? 1 : 0;
+      wipeProgress += (targetW - wipeProgress) * 0.08;
+      const edgeX = wipeProgress * W;
+      if (edgeX > 1) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, edgeX, H);
+        ctx.clip();
+        ctx.drawImage(pixelImg, 0, 0, W, H);
+        ctx.restore();
+      }
+      if (wipeProgress > 0.01 && wipeProgress < 0.99) {
+        const lg = ctx.createLinearGradient(edgeX - 24, 0, edgeX + 24, 0);
+        lg.addColorStop(0, "rgba(45,212,191,0)");
+        lg.addColorStop(0.5, "rgba(74,222,128,0.92)");
+        lg.addColorStop(1, "rgba(45,212,191,0)");
+        ctx.fillStyle = lg;
+        ctx.fillRect(edgeX - 24, 0, 48, H);
+        ctx.fillStyle = "#e2fbf6";
+        ctx.fillRect(edgeX - 1.5, 0, 3, H);
+      }
+    } else if (mode === "ripple") {
+      // Interactive spring-physics LED mosaic ripple around cursor!
+      const alphaMix = hover ? 0.94 : 0.0;
+      if (hover) {
+        ctx.fillStyle = "rgba(5,10,18,0.92)";
+        ctx.fillRect(0, 0, W, H);
+      }
+      for (const t of tiles) {
+        const dx = t.bx - smooth.x;
+        const dy = t.by - smooth.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const repel = hover && dist < 135 ? (1 - dist / 135) * 34 : 0;
+        const tx = t.bx + (dx / dist) * repel;
+        const ty = t.by + (dy / dist) * repel;
+        t.vx = (t.vx + (tx - t.x) * 0.22) * 0.72;
+        t.vy = (t.vy + (ty - t.y) * 0.22) * 0.72;
+        t.x += t.vx;
+        t.y += t.vy;
+
+        if (hover || Math.abs(t.x - t.bx) > 0.4 || Math.abs(t.y - t.by) > 0.4) {
+          const s = (0.64 + 0.36 * t.lum) * (cellW - 2);
+          ctx.fillStyle = `rgb(${t.r},${t.g},${t.b})`;
+          ctx.beginPath();
+          ctx.roundRect(t.x - s / 2, t.y - s / 2, s, s, 2.5);
+          ctx.fill();
+        }
+      }
+    }
+
+    // Floating square pixel spark trail
+    for (let i = sparkles.length - 1; i >= 0; i--) {
+      const p = sparkles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life -= 0.032;
+      if (p.life <= 0) { sparkles.splice(i, 1); continue; }
+      ctx.fillStyle = p.teal
+        ? `rgba(45,212,191,${(p.life * 0.9).toFixed(2)})`
+        : `rgba(74,222,128,${(p.life * 0.9).toFixed(2)})`;
+      ctx.fillRect(p.x, p.y, p.size * p.life, p.size * p.life);
+    }
+
+    requestAnimationFrame(render);
+  }
+})();
+</script>
+</body>
+</html>
