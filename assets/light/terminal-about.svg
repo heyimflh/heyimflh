@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 336" width="1200" height="336" role="img" aria-label="About Fakhri Abdullah — Terminal profile configuration and quick identity highlights">
+  <defs>
+    <linearGradient id="tBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="tBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.55"/>
+    </linearGradient>
+    <clipPath id="tClip"><rect x="1.5" y="1.5" width="1197" height="333" rx="16"/></clipPath>
+    <style>
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      .cur { animation: blink 1.05s steps(1) infinite; }
+    </style>
+  </defs>
+  <g clip-path="url(#tClip)">
+    <rect x="0" y="0" width="1200" height="336" fill="url(#tBg)"/>
+    <!-- Terminal title bar -->
+    <rect x="0" y="0" width="1200" height="44" fill="#EFF3F8"/>
+    <line x1="0" y1="44" x2="1200" y2="44" stroke="#CBD5E1" stroke-width="1"/>
+    <!-- macOS traffic dots -->
+    <circle cx="28" cy="22" r="6" fill="#FF5F56"/>
+    <circle cx="48" cy="22" r="6" fill="#FFBD2E"/>
+    <circle cx="68" cy="22" r="6" fill="#27C93F"/>
+    <text x="98" y="26" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#475569">~/heyimflh  —  profile.config.ts  —  zsh</text>
+    <!-- Live indicator right -->
+    <circle cx="1116" cy="22" r="4" fill="#059669">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="1128" y="26" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#059669" letter-spacing="1">LIVE</text>
+
+    <!-- Left code editor pane -->
+    <rect x="20" y="64" width="722" height="252" rx="12" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+    <g opacity="0.98"><text x="34" y="95.0" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#94A3B8">01</text><text x="64" y="95.0" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13"><tspan fill="#6366F1">const </tspan><tspan fill="#0D9488">fakhri</tspan><tspan fill="#1E293B"> = {</tspan></text></g><g opacity="0.98"><text x="34" y="115.8" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#94A3B8">02</text><text x="64" y="115.8" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13"><tspan fill="#0284C7">  name</tspan><tspan fill="#475569">: </tspan><tspan fill="#059669">"Muhammad Fakhri Abdullah"</tspan><tspan fill="#475569">,</tspan></text></g><g opacity="0.98"><text x="34" y="136.6" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#94A3B8">03</text><text x="64" y="136.6" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13"><tspan fill="#0284C7">  handle</tspan><tspan fill="#475569">: </tspan><tspan fill="#059669">"@heyimflh"</tspan><tspan fill="#475569">,</tspan></text></g><g opacity="0.98"><text x="34" y="157.4" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#94A3B8">04</text><text x="64" y="157.4" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13"><tspan fill="#0284C7">  role</tspan><tspan fill="#475569">: </tspan><tspan fill="#059669">"Informatics Student &amp; Frontend Dev"</tspan><tspan fill="#475569">,</tspan></text></g><g opacity="0.98"><text x="34" y="178.2" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#94A3B8">05</text><text x="64" y="178.2" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13"><tspan fill="#0284C7">  campus</tspan><tspan fill="#475569">: </tspan><tspan fill="#059669">"Universitas Sebelas Maret (UNS)"</tspan><tspan fill="#475569">,</tspan></text></g><g opacity="0.98"><text x="34" y="199.0" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#94A3B8">06</text><text x="64" y="199.0" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13"><tspan fill="#0284C7">  craft</tspan><tspan fill="#475569">: [</tspan><tspan fill="#0D9488">"UI/UX"</tspan><tspan fill="#475569">, </tspan><tspan fill="#0D9488">"Web Apps"</tspan><tspan fill="#475569">, </tspan><tspan fill="#0D9488">"Mobile"</tspan><tspan fill="#475569">],</tspan></text></g><g opacity="0.98"><text x="34" y="219.8" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#94A3B8">07</text><text x="64" y="219.8" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13"><tspan fill="#0284C7">  exploring</tspan><tspan fill="#475569">: [</tspan><tspan fill="#D97706">"AI"</tspan><tspan fill="#475569">, </tspan><tspan fill="#D97706">"IoT"</tspan><tspan fill="#475569">, </tspan><tspan fill="#D97706">"Cybersecurity"</tspan><tspan fill="#475569">],</tspan></text></g><g opacity="0.98"><text x="34" y="240.6" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#94A3B8">08</text><text x="64" y="240.6" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13"><tspan fill="#0284C7">  mindset</tspan><tspan fill="#475569">: </tspan><tspan fill="#059669">"Build. Learn. Innovate."</tspan><tspan fill="#475569">,</tspan></text></g><g opacity="0.98"><text x="34" y="261.4" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#94A3B8">09</text><text x="64" y="261.4" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13"><tspan fill="#0284C7">  openToCollab</tspan><tspan fill="#475569">: </tspan><tspan fill="#6366F1">true</tspan></text></g><g opacity="0.98"><text x="34" y="282.2" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#94A3B8">10</text><text x="64" y="282.2" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13"><tspan fill="#1E293B">};</tspan></text></g>
+    <rect x="86" y="270" width="8" height="14" rx="1" fill="#0D9488" class="cur"/>
+
+    <!-- Subtle decorative prompt strip -->
+    <line x1="34" y1="292" x2="728" y2="292" stroke="#CBD5E1" stroke-width="1" opacity="0.65"/>
+    <text x="34" y="308" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#64748B">&gt; ready — turning ideas into useful software</text>
+
+    <!-- Right bento identity cards -->
+    
+  <g>
+    <rect x="766" y="68" width="406" height="54" rx="11" fill="#FFFFFF" stroke="#0D9488" stroke-opacity="0.32" stroke-width="1.1"/>
+    <rect x="766" y="78" width="3.5" height="34" rx="2" fill="#0D9488"/>
+    <rect x="782" y="80" width="44" height="30" rx="7" fill="#E2E8F0" stroke="#0D9488" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="804" y="99" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0D9488">UNS</text>
+    <text x="840" y="89" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0D9488" letter-spacing="1.2">CAMPUS</text>
+    <text x="840" y="104" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Universitas Sebelas Maret</text>
+    <text x="840" y="117" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#475569">S1 Informatics · PSDKU Kebumen</text>
+  </g>
+  <g>
+    <rect x="766" y="132" width="406" height="54" rx="11" fill="#FFFFFF" stroke="#D97706" stroke-opacity="0.32" stroke-width="1.1"/>
+    <rect x="766" y="142" width="3.5" height="34" rx="2" fill="#D97706"/>
+    <rect x="782" y="144" width="44" height="30" rx="7" fill="#E2E8F0" stroke="#D97706" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="804" y="163" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#D97706">01</text>
+    <text x="840" y="153" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#D97706" letter-spacing="1.2">ACHIEVEMENT</text>
+    <text x="840" y="168" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">1st Place — SEFEST 2026</text>
+    <text x="840" y="181" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#475569">SIAGA Aerial Geospatial Platform</text>
+  </g>
+  <g>
+    <rect x="766" y="196" width="406" height="54" rx="11" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.32" stroke-width="1.1"/>
+    <rect x="766" y="206" width="3.5" height="34" rx="2" fill="#0284C7"/>
+    <rect x="782" y="208" width="44" height="30" rx="7" fill="#E2E8F0" stroke="#0284C7" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="804" y="227" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0284C7">SIC8</text>
+    <text x="840" y="217" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0284C7" letter-spacing="1.2">PROGRAM</text>
+    <text x="840" y="232" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Samsung Innovation Campus</text>
+    <text x="840" y="245" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#475569">SIC8 Indonesia · Ongoing Participant</text>
+  </g>
+  <g>
+    <rect x="766" y="260" width="406" height="54" rx="11" fill="#FFFFFF" stroke="#059669" stroke-opacity="0.32" stroke-width="1.1"/>
+    <rect x="766" y="270" width="3.5" height="34" rx="2" fill="#059669"/>
+    <rect x="782" y="272" width="44" height="30" rx="7" fill="#E2E8F0" stroke="#059669" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="804" y="291" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#059669">DEV</text>
+    <text x="840" y="281" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#059669" letter-spacing="1.2">MINDSET</text>
+    <text x="840" y="296" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Learn by Shipping</text>
+    <text x="840" y="309" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#475569">Clean code, calm UX &amp; real impact</text>
+  </g>
+  </g>
+  <rect x="1.5" y="1.5" width="1197" height="333" rx="16" fill="none" stroke="url(#tBorder)" stroke-width="1.6"/>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 308" width="1200" height="308" role="img" aria-label="Technologies and tools across Languages, Web and UI, Backend and Geo, and Tools">
+  <defs>
+    <linearGradient id="taBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="taBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.5"/>
+    </linearGradient>
+    <clipPath id="taClip"><rect x="1.5" y="1.5" width="1197" height="305" rx="16"/></clipPath>
+    <clipPath id="mqClip"><rect x="24" y="250" width="1152" height="36" rx="10"/></clipPath>
+    <style>
+      @keyframes marquee {
+        0% { transform: translateX(0px); }
+        100% { transform: translateX(-1140px); }
+      }
+      .mq { animation: marquee 24s linear infinite; }
+    </style>
+  </defs>
+  <g clip-path="url(#taClip)">
+    <rect x="0" y="0" width="1200" height="308" fill="url(#taBg)"/>
+    
+  <g>
+    <rect x="24" y="20" width="276" height="214" rx="14" fill="#FFFFFF" stroke="#0D9488" stroke-opacity="0.32" stroke-width="1.2"/>
+    <rect x="40" y="20" width="244" height="3" rx="1.5" fill="#0D9488" opacity="0.85">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="3.2s" repeatCount="indefinite"/>
+    </rect>
+    <text x="42" y="47" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0D9488" letter-spacing="1.5">LANGUAGES</text>
+    <rect x="40" y="62" width="72" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="53" cy="75" r="3.8" fill="#0284C7"/><text x="63" y="79" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">C</text><rect x="120" y="62" width="72" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="133" cy="75" r="3.8" fill="#D97706"/><text x="143" y="79" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Java</text><rect x="200" y="62" width="78" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="213" cy="75" r="3.8" fill="#059669"/><text x="223" y="79" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Python</text><rect x="40" y="96" width="108" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="53" cy="109" r="3.8" fill="#CA8A04"/><text x="63" y="113" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">JavaScript</text><rect x="156" y="96" width="108" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="169" cy="109" r="3.8" fill="#0284C7"/><text x="179" y="113" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">TypeScript</text>
+  </g>
+  <g>
+    <rect x="316" y="20" width="276" height="214" rx="14" fill="#FFFFFF" stroke="#059669" stroke-opacity="0.32" stroke-width="1.2"/>
+    <rect x="332" y="20" width="244" height="3" rx="1.5" fill="#059669" opacity="0.85">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="3.7s" repeatCount="indefinite"/>
+    </rect>
+    <text x="334" y="47" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#059669" letter-spacing="1.5">WEB &amp; UI</text>
+    <rect x="332" y="62" width="72" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="345" cy="75" r="3.8" fill="#EA580C"/><text x="355" y="79" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">HTML5</text><rect x="412" y="62" width="72" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="425" cy="75" r="3.8" fill="#2563EB"/><text x="435" y="79" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">CSS3</text><rect x="332" y="96" width="123" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="345" cy="109" r="3.8" fill="#0D9488"/><text x="355" y="113" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Tailwind CSS</text><rect x="463" y="96" width="72" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="476" cy="109" r="3.8" fill="#0284C7"/><text x="486" y="113" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">React</text><rect x="332" y="130" width="86" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="345" cy="143" r="3.8" fill="#1E293B"/><text x="355" y="147" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Next.js</text><rect x="426" y="130" width="72" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="439" cy="143" r="3.8" fill="#7C3AED"/><text x="449" y="147" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Vite</text>
+  </g>
+  <g>
+    <rect x="608" y="20" width="276" height="214" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.32" stroke-width="1.2"/>
+    <rect x="624" y="20" width="244" height="3" rx="1.5" fill="#0284C7" opacity="0.85">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
+    <text x="626" y="47" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0284C7" letter-spacing="1.5">BACKEND &amp; GEO</text>
+    <rect x="624" y="62" width="130" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="637" cy="75" r="3.8" fill="#D97706"/><text x="647" y="79" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Firebase Auth</text><rect x="762" y="62" width="101" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="775" cy="75" r="3.8" fill="#EA580C"/><text x="785" y="79" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Firestore</text><rect x="624" y="96" width="123" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="637" cy="109" r="3.8" fill="#0284C7"/><text x="647" y="113" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Mapbox GL JS</text><rect x="755" y="96" width="78" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="768" cy="109" r="3.8" fill="#059669"/><text x="778" y="113" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">D3 Geo</text><rect x="624" y="130" width="93" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="637" cy="143" r="3.8" fill="#1E293B"/><text x="647" y="147" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Three.js</text>
+  </g>
+  <g>
+    <rect x="900" y="20" width="276" height="214" rx="14" fill="#FFFFFF" stroke="#6366F1" stroke-opacity="0.32" stroke-width="1.2"/>
+    <rect x="916" y="20" width="244" height="3" rx="1.5" fill="#6366F1" opacity="0.85">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="4.7s" repeatCount="indefinite"/>
+    </rect>
+    <text x="918" y="47" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6366F1" letter-spacing="1.5">TOOLS</text>
+    <rect x="916" y="62" width="72" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="929" cy="75" r="3.8" fill="#EA580C"/><text x="939" y="79" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Git</text><rect x="996" y="62" width="78" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="1009" cy="75" r="3.8" fill="#1E293B"/><text x="1019" y="79" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">GitHub</text><rect x="916" y="96" width="138" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="929" cy="109" r="3.8" fill="#059669"/><text x="939" y="113" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Android Studio</text><rect x="1062" y="96" width="78" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="1075" cy="109" r="3.8" fill="#0284C7"/><text x="1085" y="113" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">pytest</text><rect x="916" y="130" width="78" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><circle cx="929" cy="143" r="3.8" fill="#CA8A04"/><text x="939" y="147" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Vitest</text>
+  </g>
+    <!-- Animated marquee ticker strip -->
+    <rect x="24" y="250" width="1152" height="36" rx="10" fill="#EEF2F7" stroke="#CBD5E1" stroke-width="1"/>
+    <g clip-path="url(#mqClip)">
+      <g class="mq">
+        <text x="24" y="272" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#0D9488" letter-spacing="1.6">FRONTEND ARCHITECTURE   ·   3D &amp; GEOSPATIAL WEB   ·   NATIVE ANDROID &amp; FIREBASE   ·   NUMERICAL COMPUTING   ·   CLEAN UI SYSTEMS   ·   FRONTEND ARCHITECTURE   ·   3D &amp; GEOSPATIAL WEB   ·   NATIVE ANDROID &amp; FIREBASE   ·   NUMERICAL COMPUTING   ·   CLEAN UI SYSTEMS   ·   </text>
+      </g>
+    </g>
+  </g>
+  <rect x="1.5" y="1.5" width="1197" height="305" rx="16" fill="none" stroke="url(#taBorder)" stroke-width="1.5"/>
+</svg>

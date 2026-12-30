@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 62" width="1200" height="62" role="img" aria-label="03 TECH ARSENAL — VERIFIED STACK &amp; TOOLBOX">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="65%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.85"/>
+      <stop offset="35%" stop-color="#6366F1" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#CBD5E1" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect x="1" y="1" width="1198" height="60" rx="12"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect x="0" y="0" width="1200" height="62" fill="url(#bg)"/>
+    <!-- Subtle left accent glow bar -->
+    <rect x="0" y="0" width="5" height="62" fill="#0D9488"/>
+    <rect x="0" y="0" width="220" height="62" fill="#0D9488" opacity="0.06"/>
+    <!-- Animated bottom shimmer line -->
+    <rect x="-260" y="59" width="260" height="3" fill="url(#pulse)">
+      <animate attributeName="x" values="-260;1200" dur="5.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="1" y="1" width="1198" height="60" rx="12" fill="none" stroke="url(#edge)" stroke-width="1.4"/>
+  <!-- Section index badge -->
+  <rect x="24" y="16" width="44" height="30" rx="8" fill="#E6F6F4" stroke="#0D9488" stroke-opacity="0.65" stroke-width="1.2"/>
+  <text x="46" y="36" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0D9488">03</text>
+  <!-- Title -->
+  <text x="86" y="38" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" fill="#0F172A" letter-spacing="0.4">TECH ARSENAL</text>
+  <!-- Pulsing dot + right-aligned mono metadata -->
+  <circle cx="954" cy="31" r="3.5" fill="#6366F1">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <text x="1172" y="36" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569" letter-spacing="1.4">VERIFIED STACK &amp; TOOLBOX</text>
+</svg>
