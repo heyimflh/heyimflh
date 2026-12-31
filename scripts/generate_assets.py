@@ -1018,96 +1018,101 @@ def build_hero_scene(t: dict[str, str], sx: int, sy: int, sw: int, sh: int) -> s
     return "".join(sc)
 
 
-def build_hero(t: dict[str, str]) -> None:
-    W, H = 900, 280
+# =============================================================================
+# 5. MODULAR RESPONSIVE HERO (hero-info.svg 465x240 + hero-scene.svg 330x240)
+#    Every modular card has 4px transparent top & bottom buffer inside viewBox!
+# =============================================================================
+def build_hero_info(t: dict[str, str]) -> None:
+    W, H = 465, 240
     is_dark = t["name"] == "Midnight Vinyl"
+    o = t["ink"]
     win_svg, (ix, iy, iw, ih) = retro_window_at(
-        0, 0, W, H, t, "fakhri.workspace", title_icon="code", title_h=28,
+        0, 4, W, H - 8, t, "fakhri.workspace", title_icon="code", title_h=26,
         right_tag="online", show_controls=True, body_fill="NONE",
         right_dot_color=t["secondary"],
     )
-    bar_h = 44
-    main_h = ih - bar_h - 8
-    left_w = 510  # ~58% left content / ~42% right scene!
-    sx = ix + left_w + 8
-    sw = iw - left_w - 8
-
-    left = [
-        f'<rect x="{ix-2}" y="{iy-2}" width="{left_w+4}" height="{main_h+4}" fill="{t["ink"]}" shape-rendering="crispEdges"/>',
-        f'<rect x="{ix}" y="{iy}" width="{left_w}" height="{main_h}" fill="{t["surface"]}" shape-rendering="crispEdges"/>',
-        f'<rect x="{ix}" y="{iy}" width="{left_w}" height="5" fill="{t["accent"]}" shape-rendering="crispEdges"/>',
+    bar_h = 34
+    main_h = ih - bar_h - 6
+    p = [
+        win_svg,
+        f'<rect x="{ix-2}" y="{iy-2}" width="{iw+4}" height="{main_h+4}" fill="{o}" shape-rendering="crispEdges"/>',
+        f'<rect x="{ix}" y="{iy}" width="{iw}" height="{main_h}" fill="{t["surface"]}" shape-rendering="crispEdges"/>',
+        f'<rect x="{ix}" y="{iy}" width="{iw}" height="5" fill="{t["accent"]}" shape-rendering="crispEdges"/>',
     ]
-    # Spacious display name on 2 crisp balanced lines!
     name_sh = t["warm_sh"] if not is_dark else t["popover"]
-    left.append(pixel_text_path("Fakhri Abdullah", ix + 20, iy + 24, scale=4, gap=1, fill=t["text"], shadow=name_sh, shadow_off=2))
-    # Clean role & university line
-    left.append(f'<text x="{ix+20}" y="{iy+80}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" fill="{t["accent_sh"] if not is_dark else t["accent"]}">Informatics Student · Frontend Developer</text>')
-    left.append(f'<text x="{ix+20}" y="{iy+100}" font-family="{FONT_SANS}" font-size="12.5" fill="{t["muted"]}">Digital Product Builder at Universitas Sebelas Maret (UNS).</text>')
+    # Fits crisp and bold on 1 line inside 446px inner width!
+    p.append(pixel_text_path("Fakhri Abdullah", ix + 14, iy + 18, scale=4, gap=1, fill=t["text"], shadow=name_sh, shadow_off=2))
+    p.append(f'<text x="{ix+14}" y="{iy+66}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{t["accent_sh"] if not is_dark else t["accent"]}">Informatics Student · Frontend Developer</text>')
+    p.append(f'<text x="{ix+14}" y="{iy+84}" font-family="{FONT_SANS}" font-size="11.5" fill="{t["muted"]}">Digital Product Builder at Universitas Sebelas Maret.</text>')
     # Contrast tagline prompt bar
-    left.append(beveled_box(ix + 20, iy + 114, 344, 30, t["popover"], t["popover_hi"], t["popover_sh"], t["ink"], 2))
-    left.append(pixel_text_path("> Build. Learn. Innovate.", ix + 32, iy + 122, scale=2, gap=1, fill=t["warm"]))
-    left.append(
-        f'<rect x="{ix+342}" y="{iy+121}" width="7" height="15" fill="{t["secondary"]}" shape-rendering="crispEdges">'
+    p.append(beveled_box(ix + 14, iy + 94, 336, 26, t["popover"], t["popover_hi"], t["popover_sh"], o, 1))
+    p.append(pixel_text_path("> Build. Learn. Innovate.", ix + 24, iy + 101, scale=2, gap=1, fill=t["warm"]))
+    p.append(
+        f'<rect x="{ix+334}" y="{iy+100}" width="6" height="14" fill="{t["secondary"]}" shape-rendering="crispEdges">'
         f'<animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/></rect>'
     )
-    # 2 crisp compact badges (UNS Informatics · SEFEST '26 1st)
-    b1_txt = "UNS Informatics"
-    b2_txt = "SEFEST '26 1st"
-    left.append(beveled_box(ix + 20, iy + 154, 152, 24, t["secondary"], t["secondary_hi"], t["secondary_sh"], t["ink"], 1))
-    left.append(f'<text x="{ix+96}" y="{iy+170}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t["btn_on_sec"]}">{b1_txt}</text>')
-    left.append(beveled_box(ix + 180, iy + 154, 146, 24, t["warm"], t["warm_hi"], t["warm_sh"], t["ink"], 1))
-    left.append(f'<text x="{ix+253}" y="{iy+170}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t["btn_on_warm"]}">{b2_txt}</text>')
+    # 2 compact milestone badges
+    p.append(beveled_box(ix + 14, iy + 126, 138, 20, t["secondary"], t["secondary_hi"], t["secondary_sh"], o, 1))
+    p.append(f'<text x="{ix+83}" y="{iy+140}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t["btn_on_sec"]}">UNS Informatics</text>')
+    p.append(beveled_box(ix + 160, iy + 126, 134, 20, t["warm"], t["warm_hi"], t["warm_sh"], o, 1))
+    p.append(f'<text x="{ix+227}" y="{iy+140}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t["btn_on_warm"]}">SEFEST \'26 1st</text>')
+    p.append(star5_pixel(ix + iw - 22, iy + 22, 2, t["warm"], o))
 
-    # Corner sparkle
-    left.append(star5_pixel(ix + left_w - 28, iy + 28, 2, t["warm"], t["ink"]))
-
-    scene = build_hero_scene(t, sx, iy, sw, main_h)
-
-    # Integrated bottom status / mini-player strip (no genre labels!)
-    by = iy + main_h + 8
-    bar = [
-        f'<rect x="{ix-2}" y="{by-2}" width="{iw+4}" height="{bar_h+4}" fill="{t["ink"]}" shape-rendering="crispEdges"/>',
-        beveled_box(ix, by, iw, bar_h, t["popover"], t["popover_hi"], t["popover_sh"], None, 2),
-        f'<rect x="{ix+14}" y="{by+18}" width="8" height="8" fill="{t["secondary"]}" shape-rendering="crispEdges"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></rect>',
-        f'<text x="{ix+30}" y="{by+26}" font-family="{FONT_MONO}" font-size="12" font-weight="700" fill="{t["popover_text"]}">now building · web, mobile &amp; interactive systems</text>',
-    ]
-    # Compact beveled mini player controls right side
-    cbx = ix + iw - 302
-    for ic_name, active in [("prev", False), ("play", True), ("next", False)]:
-        bg = t["accent"] if active else t["popover_hi"]
-        hi = t["accent_hi"] if active else t["frame"]
-        sh = t["accent_sh"] if active else t["ink"]
-        fg = t["btn_on_accent"] if active else t["popover_text"]
-        bar.append(beveled_box(cbx, by + 9, 32, 26, bg, hi, sh, t["ink"], 1))
-        bar.append(draw_sprite(ICONS_12[ic_name], {"O": t["ink"], "A": fg}, cbx + 7, by + 15, scale=2))
-        cbx += 36
-    # Star progress bar
-    prx, pry, prw = ix + iw - 180, by + 17, 164
-    bar.append(beveled_box(prx, pry, prw, 10, t["popover_sh"], t["ink"], t["popover_hi"], t["ink"], 1))
-    bar.append(f'<rect x="{prx+2}" y="{pry+2}" width="{int(prw*0.66)}" height="6" fill="{t["accent"]}" shape-rendering="crispEdges"/>')
-    bar.append(star5_pixel(prx + int(prw * 0.66), pry + 5, 2, t["warm"], t["ink"]))
+    # Integrated bottom status strip
+    by = iy + main_h + 6
+    p.extend([
+        f'<rect x="{ix-2}" y="{by-2}" width="{iw+4}" height="{bar_h+4}" fill="{o}" shape-rendering="crispEdges"/>',
+        beveled_box(ix, by, iw, bar_h, t["popover"], t["popover_hi"], t["popover_sh"], None, 1),
+        f'<rect x="{ix+10}" y="{by+13}" width="7" height="7" fill="{t["secondary"]}" shape-rendering="crispEdges"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></rect>',
+        f'<text x="{ix+24}" y="{by+20}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t["popover_text"]}">now building · web, mobile &amp; systems</text>',
+        beveled_box(ix + iw - 102, by + 12, 92, 9, t["popover_sh"], o, t["popover_hi"], o, 1),
+        f'<rect x="{ix+iw-100}" y="{by+14}" width="60" height="5" fill="{t["accent"]}" shape-rendering="crispEdges"/>',
+        star5_pixel(ix + iw - 40, by + 16, 1, t["warm"], o),
+    ])
 
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-        f'role="img" aria-label="Retro pixel developer workspace (fakhri.workspace) for Muhammad Fakhri Abdullah (@heyimflh) — Build. Learn. Innovate.">'
-        f'<defs>{checker_pattern_def("chkSkyHero", t["scene_sky"], t["scene_sky2"], 4)}</defs>'
-        f'{win_svg}{"".join(left)}{scene}{"".join(bar)}</svg>'
+        f'role="img" aria-label="fakhri.workspace — Muhammad Fakhri Abdullah (@heyimflh), Build. Learn. Innovate.">'
+        f'{"".join(p)}</svg>'
     )
-    save_svg(os.path.join(t["out_dir"], "hero-animated.svg"), svg)
+    save_svg(os.path.join(t["out_dir"], "hero-info.svg"), svg)
+
+
+def build_hero_scene_card(t: dict[str, str]) -> None:
+    W, H = 330, 240
+    win_svg, (ix, iy, iw, ih) = retro_window_at(
+        0, 4, W, H - 8, t, "desk.room", title_icon="gear", title_h=26,
+        right_tag=t["name"].split()[0].upper(), show_controls=False, body_fill="NONE",
+    )
+    # Render crisp handcrafted desk scene in native 356x190 coordinates cleanly fitted inside iw x ih
+    inner_scene = build_hero_scene(t, 0, 0, 356, 190)
+    nested = (
+        f'<svg x="{ix}" y="{iy}" width="{iw}" height="{ih}" viewBox="0 0 356 190" preserveAspectRatio="xMidYMid slice">'
+        f'<defs>{checker_pattern_def("chkSkyScene", t["scene_sky"], t["scene_sky2"], 4)}</defs>'
+        f'{inner_scene.replace("chkSkyHero", "chkSkyScene")}</svg>'
+    )
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+        f'role="img" aria-label="Pixel desk scene with spinning vinyl turntable, sleepy cat, potted sage plant, and steaming mug ({t["name"]})">'
+        f'{win_svg}{nested}</svg>'
+    )
+    save_svg(os.path.join(t["out_dir"], "hero-scene.svg"), svg)
 
 
 # =============================================================================
-# 6. PIXEL NAVIGATION DOCK, DIVIDERS & SLIM SECTION HEADERS
+# 6. NAV DOCK (124x38), DIVIDER (800x16), MOBILE-CRISP HEADERS (800x44)
 # =============================================================================
 def build_nav_tab(t: dict[str, str], filename: str, label: str, icon: str, ck: str) -> None:
-    W, H = 144, 32
+    W, H = 124, 38
+    y0, ch = 4, 30
+    o = t["ink"]
     p = [
-        chamfer_rect(2, 2, W - 2, H - 2, c=2, fill=t["ink"]),
-        chamfer_rect(0, 0, W - 2, H - 2, c=2, fill=t["ink"]),
-        beveled_box(2, 2, W - 6, H - 6, t["frame"], t["bevel_hi"], t["bevel_sh"], None, 2),
-        f'<rect x="4" y="4" width="5" height="{H-10}" fill="{t[ck]}" shape-rendering="crispEdges"/>',
-        draw_sprite(ICONS_12[icon], {"O": t["ink"], "A": t[ck], "F": t["warm"], "S": t["secondary"]}, 14, 7, scale=2),
-        f'<text x="86" y="20" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{t["text"]}">{esc(label)}</text>',
+        chamfer_rect(2, y0 + 2, W - 2, ch - 2, c=2, fill=o),
+        chamfer_rect(0, y0, W - 2, ch - 2, c=2, fill=o),
+        beveled_box(2, y0 + 2, W - 6, ch - 6, t["frame"], t["bevel_hi"], t["bevel_sh"], None, 2),
+        f'<rect x="4" y="{y0+4}" width="5" height="{ch-10}" fill="{t[ck]}" shape-rendering="crispEdges"/>',
+        draw_sprite(ICONS_12[icon], {"O": o, "A": t[ck], "F": t["warm"], "S": t["secondary"]}, 13, y0 + 6, scale=2),
+        f'<text x="77" y="{y0+19}" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{t["text"]}">{esc(label)}</text>',
     ]
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
@@ -1117,40 +1122,41 @@ def build_nav_tab(t: dict[str, str], filename: str, label: str, icon: str, ck: s
 
 
 def build_divider(t: dict[str, str]) -> None:
-    W, H = 900, 16
+    W, H = 800, 16
     p = []
-    for x in range(10, 424, 16):
+    for x in range(8, 376, 16):
         p.append(f'<rect x="{x}" y="7" width="6" height="3" fill="{t["bevel_sh"]}" shape-rendering="crispEdges"/>')
-    for x in range(476, 892, 16):
+    for x in range(426, 792, 16):
         p.append(f'<rect x="{x}" y="7" width="6" height="3" fill="{t["bevel_sh"]}" shape-rendering="crispEdges"/>')
-    p.append(f'<rect x="432" y="7" width="8" height="3" fill="{t["accent"]}" shape-rendering="crispEdges"/>')
-    p.append(f'<rect x="460" y="7" width="8" height="3" fill="{t["accent"]}" shape-rendering="crispEdges"/>')
-    p.append(star4_pixel(449, 7, 2, t["warm"]))
+    p.append(f'<rect x="382" y="7" width="8" height="3" fill="{t["accent"]}" shape-rendering="crispEdges"/>')
+    p.append(f'<rect x="410" y="7" width="8" height="3" fill="{t["accent"]}" shape-rendering="crispEdges"/>')
+    p.append(star4_pixel(399, 7, 2, t["warm"]))
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" aria-hidden="true">{"".join(p)}</svg>'
     save_svg(os.path.join(t["out_dir"], "divider-pixel.svg"), svg)
 
 
 def build_section_header(t: dict[str, str], filename: str, num: str, label: str, meta: str, icon: str, ck: str) -> None:
-    W, H = 900, 38
+    W, H = 800, 44
     is_dark = t["name"] == "Midnight Vinyl"
+    o = t["ink"]
     p = [
-        chamfer_rect(3, 3, W - 5, H - 4, c=2, fill=t["ink"]),
-        chamfer_rect(0, 0, W - 3, H - 3, c=2, fill=t["ink"]),
-        beveled_box(2, 2, W - 7, H - 7, t["frame"], t["bevel_hi"], t["bevel_sh"], None, 2),
-        beveled_box(5, 5, 38, H - 13, t[ck], t[f"{ck}_hi"], t[f"{ck}_sh"], t["ink"], 1),
-        f'<text x="24" y="23" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{t["popover"] if not is_dark else t["ink"]}">{num}</text>',
-        draw_sprite(ICONS_12[icon], {"O": t["ink"], "A": t[ck], "F": t["warm"], "S": t["secondary"]}, 52, 9, scale=2),
-        pixel_text_path(label, 82, 11, scale=2, gap=1, fill=t["text"]),
+        chamfer_rect(3, 3, W - 5, H - 5, c=2, fill=o),
+        chamfer_rect(0, 0, W - 3, H - 4, c=2, fill=o),
+        beveled_box(2, 2, W - 7, H - 8, t["frame"], t["bevel_hi"], t["bevel_sh"], None, 2),
+        beveled_box(6, 6, 44, H - 16, t[ck], t[f"{ck}_hi"], t[f"{ck}_sh"], o, 1),
+        f'<text x="28" y="26" text-anchor="middle" font-family="{FONT_MONO}" font-size="13" font-weight="700" fill="{t["popover"] if not is_dark else o}">{num}</text>',
+        draw_sprite(ICONS_12[icon], {"O": o, "A": t[ck], "F": t["warm"], "S": t["secondary"]}, 58, 12, scale=2),
+        f'<text x="90" y="27" font-family="{FONT_MONO}" font-size="15.5" font-weight="700" letter-spacing="0.03em" fill="{t["text"]}">{esc(label)}</text>',
     ]
-    tx_s = 82 + pixel_text_width(label, 2, 1) + 18
-    tx_e = 852 - len(meta) * 7.0 - 18
+    tx_s = 90 + len(label) * 9.8 + 18
+    tx_e = 744 - len(meta) * 7.5 - 18
     for gx in range(int(tx_s), int(tx_e), 12):
-        p.append(f'<rect x="{gx}" y="16" width="4" height="3" fill="{t["bevel_sh"]}" shape-rendering="crispEdges"/>')
-    p.append(f'<text x="848" y="22" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t["muted"]}">{esc(meta)}</text>')
-    p.append(beveled_box(858, 9, 16, 16, t["surface"], t["bevel_hi"], t["bevel_sh"], t["ink"], 1))
-    p.append(f'<rect x="862" y="18" width="8" height="2" fill="{t["text"]}" shape-rendering="crispEdges"/>')
-    p.append(beveled_box(876, 9, 16, 16, t["warm"], t["warm_hi"], t["warm_sh"], t["ink"], 1))
-    p.append(f'<rect x="880" y="13" width="8" height="8" fill="none" stroke="{t["ink"]}" stroke-width="2" shape-rendering="crispEdges"/>')
+        p.append(f'<rect x="{gx}" y="20" width="4" height="3" fill="{t["bevel_sh"]}" shape-rendering="crispEdges"/>')
+    p.append(f'<text x="740" y="26" text-anchor="end" font-family="{FONT_MONO}" font-size="12" font-weight="700" fill="{t["muted"]}">{esc(meta)}</text>')
+    p.append(beveled_box(750, 11, 18, 18, t["surface"], t["bevel_hi"], t["bevel_sh"], o, 1))
+    p.append(f'<rect x="755" y="21" width="8" height="2" fill="{t["text"]}" shape-rendering="crispEdges"/>')
+    p.append(beveled_box(771, 11, 18, 18, t["warm"], t["warm_hi"], t["warm_sh"], o, 1))
+    p.append(f'<rect x="776" y="16" width="8" height="8" fill="none" stroke="{o}" stroke-width="2" shape-rendering="crispEdges"/>')
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
         f'role="img" aria-label="{esc(num + " " + label + " — " + meta)}">{"".join(p)}</svg>'
@@ -1159,9 +1165,9 @@ def build_section_header(t: dict[str, str], filename: str, num: str, label: str,
 
 
 # =============================================================================
-# 7. ROW 1 — UNIFIED ABOUT BENTO (900x250: 520px Profile + 16px + 364px Config)
+# 7. MODULAR 01 · ABOUT (profile-spotlight.svg 460x225 + terminal-about.svg 335x225)
 # =============================================================================
-def make_dithered_portrait_b64(t: dict[str, str], target_size: tuple[int, int] = (140, 152)) -> str:
+def make_dithered_portrait_b64(t: dict[str, str], target_size: tuple[int, int] = (128, 144)) -> str:
     im = Image.open(PHOTO_PATH).convert("RGB")
     cropped = im.crop((40, 128, 756, 998))
     ratio = target_size[0] / target_size[1]
@@ -1190,73 +1196,66 @@ def make_dithered_portrait_b64(t: dict[str, str], target_size: tuple[int, int] =
     return base64.b64encode(buf.getvalue()).decode("ascii")
 
 
-def build_about_bento(t: dict[str, str]) -> None:
-    W, H = 900, 250
+def build_profile_spotlight(t: dict[str, str]) -> None:
+    W, H = 460, 225
     is_dark = t["name"] == "Midnight Vinyl"
-    # Left Window: 520px profile.bmp | Gutter: 16px | Right Window: 364px config.json
-    lw, gx, rw = 520, 16, 364
-    p_svg, (lx, ly, liw, lih) = retro_window_at(
-        0, 0, lw, H, t, "01 · profile.bmp", title_icon="person", title_h=28,
+    o = t["ink"]
+    win_svg, (lx, ly, liw, lih) = retro_window_at(
+        0, 4, W, H - 8, t, "01 · profile.bmp", title_icon="person", title_h=24,
         right_tag="@heyimflh", show_controls=True, body_fill=t["surface"],
     )
-    r_svg, (rx, ry, riw, rih) = retro_window_at(
-        lw + gx, 0, rw, H, t, "config.json", title_icon="code", title_h=28,
-        right_tag="READ ONLY", show_controls=False, body_fill=t["popover"],
-    )
-    parts = [p_svg, r_svg]
-
-    # Portrait sub-frame on right of profile window (gaze faces left toward bio!)
-    pw, ph = 156, 178
-    px, py = lx + liw - pw - 10, ly + (lih - ph) // 2
+    parts = [win_svg]
+    pw, ph = 136, 158
+    px, py = lx + liw - pw - 8, ly + (lih - ph) // 2
     pwin, (pix, piy, piw, pih) = retro_window_at(
-        px, py, pw, ph, t, "avatar.bmp", title_h=20, show_controls=False,
+        px, py, pw, ph, t, "avatar.bmp", title_h=18, show_controls=False,
         body_fill=t["scene"], drop_shadow=False,
     )
     parts.append(pwin)
-    b64 = make_dithered_portrait_b64(t, (140, 152))
+    b64 = make_dithered_portrait_b64(t, (120, 134))
     parts.append(
         f'<image x="{pix}" y="{piy}" width="{piw}" height="{pih}" preserveAspectRatio="xMidYMid slice" '
         f'style="image-rendering:pixelated" href="data:image/png;base64,{b64}"/>'
     )
-    # Tiny crisp status pill bottom-left of avatar
-    parts.append(beveled_box(pix + 5, piy + pih - 22, 66, 18, t["popover"], t["popover_hi"], t["popover_sh"], t["ink"], 1))
-    parts.append(
-        f'<rect x="{pix+10}" y="{piy+pih-16}" width="5" height="5" fill="{t["secondary"]}" shape-rendering="crispEdges">'
-        f'<animate attributeName="opacity" values="1;0.3;1" dur="1.9s" repeatCount="indefinite"/></rect>'
-    )
-    parts.append(f'<text x="{pix+19}" y="{piy+pih-10}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t["popover_text"]}">ONLINE</text>')
+    parts.append(beveled_box(pix + 4, piy + pih - 20, 60, 16, t["popover"], t["popover_hi"], t["popover_sh"], o, 1))
+    parts.append(f'<rect x="{pix+9}" y="{piy+pih-15}" width="5" height="5" fill="{t["secondary"]}" shape-rendering="crispEdges"><animate attributeName="opacity" values="1;0.3;1" dur="1.9s" repeatCount="indefinite"/></rect>')
+    parts.append(f'<text x="{pix+17}" y="{piy+pih-9}" font-family="{FONT_MONO}" font-size="8.5" font-weight="700" fill="{t["popover_text"]}">ONLINE</text>')
 
-    # Left crisp bio & badges inside profile.bmp
-    tx = lx + 14
-    parts.append(beveled_box(tx, ly + 12, 168, 22, t["accent"], t["accent_hi"], t["accent_sh"], t["ink"], 1))
-    parts.append(f'<text x="{tx+84}" y="{ly+27}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="0.04em" fill="{t["btn_on_accent"]}">DEVELOPER PASS · 2026</text>')
+    tx = lx + 12
+    parts.append(beveled_box(tx, ly + 10, 156, 20, t["accent"], t["accent_hi"], t["accent_sh"], o, 1))
+    parts.append(f'<text x="{tx+78}" y="{ly+23}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t["btn_on_accent"]}">DEVELOPER PASS · 2026</text>')
+    parts.append(pixel_text_path("Muhammad Fakhri", tx, ly + 38, scale=3, gap=1, fill=t["text"]))
+    parts.append(pixel_text_path("Abdullah", tx, ly + 64, scale=3, gap=1, fill=t["accent_sh"] if not is_dark else t["accent"]))
+    parts.append(f'<text x="{tx}" y="{ly+100}" font-family="{FONT_SANS}" font-size="11.5" fill="{t["muted"]}">Curious by nature, builder by habit —</text>')
+    parts.append(f'<text x="{tx}" y="{ly+115}" font-family="{FONT_SANS}" font-size="11.5" fill="{t["muted"]}">crafting calm, practical software.</text>')
 
-    parts.append(pixel_text_path("Muhammad Fakhri", tx, ly + 46, scale=3, gap=1, fill=t["text"]))
-    parts.append(pixel_text_path("Abdullah", tx, ly + 74, scale=3, gap=1, fill=t["accent_sh"] if not is_dark else t["accent"]))
-
-    parts.append(f'<text x="{tx}" y="{ly+112}" font-family="{FONT_SANS}" font-size="12" fill="{t["muted"]}">Curious by nature, builder by habit — crafting</text>')
-    parts.append(f'<text x="{tx}" y="{ly+128}" font-family="{FONT_SANS}" font-size="12" fill="{t["muted"]}">calm interfaces and practical software.</text>')
-
-    # Role & milestone pills
-    pill_specs = [
-        ("UNS · Kebumen", "secondary", 112),
-        ("SEFEST '26 · 1st", "warm", 122),
-        ("SIC8 Indonesia", "accent", 112),
-    ]
-    ppx, ppy = tx, ly + 142
-    for i, (lbl, ck, width_p) in enumerate(pill_specs):
+    ppx, ppy = tx, ly + 126
+    for i, (lbl, ck, width_p) in enumerate([("UNS · Kebumen", "secondary", 104), ("SEFEST '26 · 1st", "warm", 114), ("SIC8 Indonesia", "accent", 106)]):
         if i == 2:
             ppx = tx
-            ppy += 28
-        parts.append(beveled_box(ppx, ppy, width_p, 22, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], t["ink"], 1))
-        parts.append(f'<rect x="{ppx+6}" y="{ppy+8}" width="6" height="6" fill="{t[ck]}" shape-rendering="crispEdges"/>')
-        parts.append(f'<text x="{ppx+17}" y="{ppy+15}" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t["text"]}">{esc(lbl)}</text>')
-        ppx += width_p + 8
+            ppy += 24
+        parts.append(beveled_box(ppx, ppy, width_p, 20, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], o, 1))
+        parts.append(f'<rect x="{ppx+5}" y="{ppy+7}" width="5" height="5" fill="{t[ck]}" shape-rendering="crispEdges"/>')
+        parts.append(f'<text x="{ppx+14}" y="{ppy+13.5}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t["text"]}">{esc(lbl)}</text>')
+        ppx += width_p + 6
+    parts.append(f'<text x="{tx+114}" y="{ppy+13.5}" font-family="{FONT_MONO}" font-size="9.2" fill="{t["muted"]}">Jakarta / Kebumen</text>')
 
-    # Compact status footnote inside right corner of pill row 2
-    parts.append(f'<text x="{tx+124}" y="{ppy+15}" font-family="{FONT_MONO}" font-size="10" fill="{t["muted"]}">@heyimflh · Jakarta/Kebumen</text>')
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+        f'role="img" aria-label="01 profile.bmp — dithered portrait and bio card for Muhammad Fakhri Abdullah (@heyimflh)">'
+        f'{"".join(parts)}</svg>'
+    )
+    save_svg(os.path.join(t["out_dir"], "profile-spotlight.svg"), svg)
 
-    # Right Window: tightly filled contrast config.json terminal panel!
+
+def build_terminal_about(t: dict[str, str]) -> None:
+    W, H = 335, 225
+    is_dark = t["name"] == "Midnight Vinyl"
+    win_svg, (rx, ry, riw, rih) = retro_window_at(
+        0, 4, W, H - 8, t, "config.json", title_icon="code", title_h=24,
+        right_tag="READ ONLY", show_controls=False, body_fill=t["popover"],
+    )
+    parts = [win_svg]
     k_col = t["accent"] if is_dark else "#C7BEF3"
     s_col = t["secondary"] if is_dark else "#B4D4B2"
     v_col = t["warm"] if is_dark else "#F2CFA0"
@@ -1264,53 +1263,49 @@ def build_about_bento(t: dict[str, str]) -> None:
     json_lines = [
         ("01", [("{", m_col)]),
         ("02", [('  "name"', k_col), (": ", m_col), ('"Fakhri Abdullah"', s_col), (",", m_col)]),
-        ("03", [('  "campus"', k_col), (": ", m_col), ('"UNS PSDKU Kebumen"', s_col), (",", m_col)]),
-        ("04", [('  "focus"', k_col), (": [", m_col), ('"Web"', v_col), (", ", m_col), ('"Mobile"', v_col), (", ", m_col), ('"Geo"', v_col), ("],", m_col)]),
+        ("03", [('  "campus"', k_col), (": ", m_col), ('"UNS Kebumen"', s_col), (",", m_col)]),
+        ("04", [('  "focus"', k_col), (": [", m_col), ('"Web"', v_col), (",", m_col), ('"Mobile"', v_col), (",", m_col), ('"Geo"', v_col), ("],", m_col)]),
         ("05", [('  "award"', k_col), (": ", m_col), ('"SEFEST 2026 1st"', v_col), (",", m_col)]),
         ("06", [('  "program"', k_col), (": ", m_col), ('"SIC8 Indonesia"', s_col), (",", m_col)]),
         ("07", [('  "status"', k_col), (": ", m_col), ('"open_to_collab"', s_col)]),
         ("08", [("}", m_col)]),
     ]
     for i, (ln, segs) in enumerate(json_lines):
-        yy = ry + 26 + i * 21
-        parts.append(f'<text x="{rx+10}" y="{yy}" font-family="{FONT_MONO}" font-size="10.5" fill="{m_col}" opacity="0.65">{ln}</text>')
+        yy = ry + 23 + i * 19.5
+        parts.append(f'<text x="{rx+8}" y="{yy}" font-family="{FONT_MONO}" font-size="10" fill="{m_col}" opacity="0.65">{ln}</text>')
         spans = "".join(f'<tspan fill="{c}">{esc(txt)}</tspan>' for txt, c in segs)
-        parts.append(f'<text x="{rx+32}" y="{yy}" font-family="{FONT_MONO}" font-size="11.5">{spans}</text>')
-    # Blinking pixel cursor after "}"
+        parts.append(f'<text x="{rx+28}" y="{yy}" font-family="{FONT_MONO}" font-size="11.2">{spans}</text>')
     parts.append(
-        f'<rect x="{rx+43}" y="{ry+162}" width="7" height="13" fill="{v_col}" shape-rendering="crispEdges">'
+        f'<rect x="{rx+39}" y="{ry+150}" width="7" height="12" fill="{v_col}" shape-rendering="crispEdges">'
         f'<animate attributeName="opacity" values="1;0;1" dur="1.05s" repeatCount="indefinite"/></rect>'
     )
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-        f'role="img" aria-label="About bento row: profile.bmp dithered portrait card and config.json terminal panel for Muhammad Fakhri Abdullah (@heyimflh)">'
+        f'role="img" aria-label="config.json summary panel for Muhammad Fakhri Abdullah (@heyimflh)">'
         f'{"".join(parts)}</svg>'
     )
-    save_svg(os.path.join(t["out_dir"], "about-bento.svg"), svg)
+    save_svg(os.path.join(t["out_dir"], "terminal-about.svg"), svg)
 
 
 # =============================================================================
-# 8. ROW 2A — REAL SCREENSHOTS IN MATCHING 440x310 (880x620 @2x) BROWSER CARDS
+# 8. PROJECTS 2A (PNG 880x636 w/ transparent buffer) & 2B (SVG 396x236)
 # =============================================================================
 def build_project_browser_png(
     t: dict[str, str], raw_name: str, out_name: str,
     url: str, title: str, badge: str, stack_tags: list[str],
     badge_key: str, veil_rgba: tuple[int, int, int, int] | None = None,
 ) -> None:
-    raw_path = SCRATCH_DIR / raw_name
-    raw = Image.open(raw_path).convert("RGBA")
+    raw = Image.open(SCRATCH_DIR / raw_name).convert("RGBA")
 
     def hr(h: str) -> tuple[int, int, int]:
         h = h.lstrip("#")
         return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
 
-    W, H = 880, 620
-    title_h = 48
-    meta_h = 70
-    pad_x = 16
-    pad_top = title_h + 14
-    sw = W - pad_x * 2 - 4  # 844
-    sh = 474  # Exact 16:9 fit (844 * 9 / 16 = 474.75)
+    W, H_INNER, PAD_TB = 880, 620, 8
+    H = H_INNER + PAD_TB * 2  # 636px -> ~4px transparent buffer @396px render!
+    title_h, meta_h, pad_x = 48, 70, 16
+    pad_top = PAD_TB + title_h + 14
+    sw, sh = W - pad_x * 2 - 4, 474
 
     ink, frame, hi, sh_c = hr(t["ink"]), hr(t["frame"]), hr(t["bevel_hi"]), hr(t["bevel_sh"])
     surf, txt, muted = hr(t["surface"]), hr(t["text"]), hr(t["muted"])
@@ -1322,14 +1317,14 @@ def build_project_browser_png(
     def draw_ch(x0, y0, x1, y1, c, fill):
         d.polygon([(x0+c,y0),(x1-c,y0),(x1,y0+c),(x1,y1-c),(x1-c,y1),(x0+c,y1),(x0,y1-c),(x0,y0+c)], fill=fill)
 
-    draw_ch(5, 5, W - 1, H - 1, 8, ink + (255,))
-    draw_ch(0, 0, W - 6, H - 6, 8, ink + (255,))
-    draw_ch(3, 3, W - 9, H - 9, 5, frame + (255,))
-    d.rectangle([8, 3, W - 14, 6], fill=hi + (255,))
-    d.rectangle([3, 8, 6, H - 14], fill=hi + (255,))
-    d.rectangle([8, H - 12, W - 14, H - 9], fill=sh_c + (255,))
-    d.rectangle([W - 12, 8, W - 9, H - 14], fill=sh_c + (255,))
-    tb_y = 6 + title_h
+    draw_ch(5, PAD_TB + 5, W - 1, PAD_TB + H_INNER - 1, 8, ink + (255,))
+    draw_ch(0, PAD_TB, W - 6, PAD_TB + H_INNER - 6, 8, ink + (255,))
+    draw_ch(3, PAD_TB + 3, W - 9, PAD_TB + H_INNER - 9, 5, frame + (255,))
+    d.rectangle([8, PAD_TB + 3, W - 14, PAD_TB + 6], fill=hi + (255,))
+    d.rectangle([3, PAD_TB + 8, 6, PAD_TB + H_INNER - 14], fill=hi + (255,))
+    d.rectangle([8, PAD_TB + H_INNER - 12, W - 14, PAD_TB + H_INNER - 9], fill=sh_c + (255,))
+    d.rectangle([W - 12, PAD_TB + 8, W - 9, PAD_TB + H_INNER - 14], fill=sh_c + (255,))
+    tb_y = PAD_TB + 6 + title_h
     d.rectangle([8, tb_y, W - 14, tb_y + 3], fill=ink + (255,))
     d.rectangle([8, tb_y + 3, W - 14, tb_y + 6], fill=hi + (255,))
 
@@ -1337,23 +1332,20 @@ def build_project_browser_png(
     f_title = ImageFont.truetype(r"C:\Windows\Fonts\consolab.ttf", 22)
     f_small = ImageFont.truetype(r"C:\Windows\Fonts\consolab.ttf", 16)
 
-    # URL bar
-    d.rectangle([18, 14, 590, 46], fill=ink + (255,))
-    d.rectangle([21, 17, 587, 43], fill=surf + (255,))
-    d.rectangle([29, 25, 39, 35], fill=b_col + (255,))
-    d.text((48, 20), url, font=f_url, fill=txt + (255,))
+    d.rectangle([18, PAD_TB + 14, 590, PAD_TB + 46], fill=ink + (255,))
+    d.rectangle([21, PAD_TB + 17, 587, PAD_TB + 43], fill=surf + (255,))
+    d.rectangle([29, PAD_TB + 25, 39, PAD_TB + 35], fill=b_col + (255,))
+    d.text((48, PAD_TB + 20), url, font=f_url, fill=txt + (255,))
 
-    # Window controls
     bx = W - 22 - 28
     for ch_lbl in ["×", "□", "_"]:
-        d.rectangle([bx, 16, bx + 28, 44], fill=ink + (255,))
-        d.rectangle([bx + 2, 18, bx + 26, 42], fill=frame + (255,))
-        d.rectangle([bx + 2, 18, bx + 26, 20], fill=hi + (255,))
-        d.rectangle([bx + 2, 40, bx + 26, 42], fill=sh_c + (255,))
-        d.text((bx + 9, 20), ch_lbl, font=f_small, fill=txt + (255,))
+        d.rectangle([bx, PAD_TB + 16, bx + 28, PAD_TB + 44], fill=ink + (255,))
+        d.rectangle([bx + 2, PAD_TB + 18, bx + 26, PAD_TB + 42], fill=frame + (255,))
+        d.rectangle([bx + 2, PAD_TB + 18, bx + 26, PAD_TB + 20], fill=hi + (255,))
+        d.rectangle([bx + 2, PAD_TB + 40, bx + 26, PAD_TB + 42], fill=sh_c + (255,))
+        d.text((bx + 9, PAD_TB + 20), ch_lbl, font=f_small, fill=txt + (255,))
         bx -= 34
 
-    # Crop-fit real screenshot preserving crisp clarity
     src_ar, dst_ar = raw.width / raw.height, sw / sh
     if src_ar > dst_ar:
         nw = int(raw.height * dst_ar)
@@ -1368,14 +1360,12 @@ def build_project_browser_png(
     d.rectangle([pad_x - 3, pad_top - 3, pad_x + sw + 2, pad_top + sh + 2], fill=ink + (255,))
     canvas.paste(shot, (pad_x, pad_top))
 
-    # Crisp bottom metadata strip
     my = pad_top + sh + 8
     d.rectangle([pad_x - 3, my - 3, W - pad_x - 3, my + meta_h - 4], fill=ink + (255,))
     d.rectangle([pad_x, my, W - pad_x - 6, my + meta_h - 7], fill=surf + (255,))
     d.rectangle([pad_x, my, W - pad_x - 6, my + 3], fill=hi + (255,))
     d.text((pad_x + 14, my + 18), title, font=f_title, fill=txt + (255,))
 
-    # Badge pill
     tb_bb = f_small.getbbox(badge)
     bw = tb_bb[2] - tb_bb[0] + 24
     title_bb = f_title.getbbox(title)
@@ -1387,7 +1377,6 @@ def build_project_browser_png(
     b_txt_col = hr(t["popover"]) if t["name"] == "Daydream Desk" else hr(t["ink"])
     d.text((bx0 + 12, my + 22), badge, font=f_small, fill=b_txt_col + (255,))
 
-    # Stack tags right-aligned
     tag_x = W - pad_x - 16
     for tag in reversed(stack_tags):
         tt = f_small.getbbox(tag)
@@ -1405,41 +1394,34 @@ def build_project_browser_png(
     print(f"  OK {out_path.relative_to(REPO_ROOT).as_posix():44s} {os.path.getsize(out_path)/1024:5.1f} KB")
 
 
-# =============================================================================
-# 9. ROW 2B — UPGRADED PIXEL-ART PROJECT CARDS (440x255 each!)
-# =============================================================================
 def build_koshub_card(t: dict[str, str]) -> None:
-    """Charming pixel boarding-house facade + bobbing map pin + cozy streetlamp!"""
-    W, H = 440, 255
+    W, H = 396, 236
     is_dark = t["name"] == "Midnight Vinyl"
     o = t["ink"]
     win_svg, (ix, iy, iw, ih) = retro_window_at(
-        0, 0, W, H, t, "koshub.apk", title_icon="folder", title_h=26,
+        0, 4, W, H - 8, t, "koshub.apk", title_icon="folder", title_h=24,
         right_tag="03", show_controls=True, body_fill=t["surface"],
     )
     p = [win_svg]
-
-    # Scene viewport (cute neighborhood boarding house!)
-    sx, sy, sw, sh = ix + 10, iy + 8, iw - 20, 152
+    sx, sy, sw, sh = ix + 8, iy + 6, iw - 16, 134
     p.append(f'<rect x="{sx-2}" y="{sy-2}" width="{sw+4}" height="{sh+4}" fill="{o}" shape-rendering="crispEdges"/>')
-    p.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="{t["scene_sky"]}" shape-rendering="crispEdges"/>')
-    p.append(f'<rect x="{sx}" y="{sy+sh-36}" width="{sw}" height="36" fill="{t["scene_sky2"]}" shape-rendering="crispEdges"/>')
-    # Sidewalk / lawn strip
-    p.append(f'<rect x="{sx}" y="{sy+sh-22}" width="{sw}" height="22" fill="{t["secondary_sh"]}" shape-rendering="crispEdges"/>')
-    p.append(f'<rect x="{sx}" y="{sy+sh-12}" width="{sw}" height="12" fill="{t["desk"]}" shape-rendering="crispEdges"/>')
-    p.append(f'<rect x="{sx}" y="{sy+sh-12}" width="{sw}" height="2" fill="{t["desk_hi"]}" shape-rendering="crispEdges"/>')
-    # Soft clouds or twinkling stars in sky
+    # Draw crisp boarding house scene in native 360x134 centered coordinates
+    art = [
+        f'<rect x="0" y="0" width="360" height="134" fill="{t["scene_sky"]}" shape-rendering="crispEdges"/>',
+        f'<rect x="0" y="100" width="360" height="34" fill="{t["scene_sky2"]}" shape-rendering="crispEdges"/>',
+        f'<rect x="0" y="114" width="360" height="20" fill="{t["secondary_sh"]}" shape-rendering="crispEdges"/>',
+        f'<rect x="0" y="123" width="360" height="11" fill="{t["desk"]}" shape-rendering="crispEdges"/>',
+        f'<rect x="0" y="123" width="360" height="2" fill="{t["desk_hi"]}" shape-rendering="crispEdges"/>',
+    ]
     if is_dark:
-        for stx, sty in [(36, 22), (82, 34), (318, 20), (356, 40)]:
-            p.append(star4_pixel(sx + stx, sy + sty, 2, t["warm_hi"]))
+        for stx, sty in [(32, 20), (76, 32), (288, 18), (326, 36)]:
+            art.append(star4_pixel(stx, sty, 2, t["warm_hi"]))
     else:
         cloud = [".CCCC.", "CCCCCC", "SSSSSS"]
-        p.append(draw_sprite(cloud, {"C": t["scene_cloud"], "S": t["scene_sky2"]}, sx + 28, sy + 18, scale=4))
-        p.append(draw_sprite(cloud, {"C": t["scene_cloud"], "S": t["scene_sky2"]}, sx + 296, sy + 24, scale=4))
+        art.append(draw_sprite(cloud, {"C": t["scene_cloud"], "S": t["scene_sky2"]}, 22, 14, scale=4))
+        art.append(draw_sprite(cloud, {"C": t["scene_cloud"], "S": t["scene_sky2"]}, 268, 20, scale=4))
 
-    # Crisp 2-story boarding house (kos) facade!
-    hx, hy = sx + 108, sy + 36
-    # Pitched tiled roof with bright eave highlight
+    hx, hy = 112, 28
     roof_mat = [
         "........OOOOOOOOOOOOOOOOOO........",
         "......OORRRRRRRRRRRRRRRRRROO......",
@@ -1449,191 +1431,110 @@ def build_koshub_card(t: dict[str, str]) -> None:
         "OOSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSOO",
         "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
     ]
-    p.append(draw_sprite(roof_mat, {"O": o, "R": t["roof"], "H": t["roof_hi"], "S": t["roof_sh"]}, hx, hy, scale=4))
-    # Stucco 2-floor walls
-    bx0, by0, bw0, bh0 = hx + 12, hy + 28, 112, 72
-    p.append(f'<rect x="{bx0-4}" y="{by0}" width="{bw0+8}" height="{bh0}" fill="{o}" shape-rendering="crispEdges"/>')
-    p.append(f'<rect x="{bx0}" y="{by0}" width="{bw0}" height="{bh0}" fill="{t["wall_stucco"]}" shape-rendering="crispEdges"/>')
-    p.append(f'<rect x="{bx0+bw0-10}" y="{by0}" width="10" height="{bh0}" fill="{t["wall_sh"]}" shape-rendering="crispEdges"/>')
-    # Second-floor warm glowing windows + tiny balcony railing
+    art.append(draw_sprite(roof_mat, {"O": o, "R": t["roof"], "H": t["roof_hi"], "S": t["roof_sh"]}, hx, hy, scale=4))
+    bx0, by0, bw0, bh0 = hx + 12, hy + 28, 112, 68
+    art.append(f'<rect x="{bx0-4}" y="{by0}" width="{bw0+8}" height="{bh0}" fill="{o}" shape-rendering="crispEdges"/>')
+    art.append(f'<rect x="{bx0}" y="{by0}" width="{bw0}" height="{bh0}" fill="{t["wall_stucco"]}" shape-rendering="crispEdges"/>')
+    art.append(f'<rect x="{bx0+bw0-10}" y="{by0}" width="10" height="{bh0}" fill="{t["wall_sh"]}" shape-rendering="crispEdges"/>')
     for wx_off in [12, 46, 80]:
-        p.append(beveled_box(bx0 + wx_off, by0 + 8, 22, 20, t["win_glow"], t["win_hi"], t["warm_sh"], o, 1))
-        p.append(f'<rect x="{bx0+wx_off+10}" y="{by0+10}" width="2" height="16" fill="{o}" shape-rendering="crispEdges"/>')
-    # Balcony ledge & iron pixel posts
-    p.append(f'<rect x="{bx0-2}" y="{by0+32}" width="{bw0+4}" height="6" fill="{o}" shape-rendering="crispEdges"/>')
-    p.append(f'<rect x="{bx0}" y="{by0+33}" width="{bw0}" height="3" fill="{t["frame"]}" shape-rendering="crispEdges"/>')
+        art.append(beveled_box(bx0 + wx_off, by0 + 8, 22, 18, t["win_glow"], t["win_hi"], t["warm_sh"], o, 1))
+        art.append(f'<rect x="{bx0+wx_off+10}" y="{by0+10}" width="2" height="14" fill="{o}" shape-rendering="crispEdges"/>')
+    art.append(f'<rect x="{bx0-2}" y="{by0+30}" width="{bw0+4}" height="5" fill="{o}" shape-rendering="crispEdges"/>')
+    art.append(f'<rect x="{bx0}" y="{by0+31}" width="{bw0}" height="2" fill="{t["frame"]}" shape-rendering="crispEdges"/>')
     for rx_p in range(bx0 + 4, bx0 + bw0 - 2, 10):
-        p.append(f'<rect x="{rx_p}" y="{by0+27}" width="3" height="6" fill="{o}" shape-rendering="crispEdges"/>')
-    # First-floor windows + arched front door
+        art.append(f'<rect x="{rx_p}" y="{by0+25}" width="3" height="6" fill="{o}" shape-rendering="crispEdges"/>')
     for wx_off in [10, 82]:
-        p.append(beveled_box(bx0 + wx_off, by0 + 44, 22, 18, t["win_glow"], t["win_hi"], t["warm_sh"], o, 1))
-    # Arched front door
-    p.append(f'<rect x="{bx0+44}" y="{by0+44}" width="24" height="28" fill="{o}" shape-rendering="crispEdges"/>')
-    p.append(f'<rect x="{bx0+46}" y="{by0+46}" width="20" height="26" fill="{t["pot"]}" shape-rendering="crispEdges"/>')
-    p.append(f'<rect x="{bx0+60}" y="{by0+58}" width="3" height="3" fill="{t["warm_hi"]}" shape-rendering="crispEdges"/>')
-    p.append(f'<rect x="{bx0+42}" y="{by0+70}" width="28" height="4" fill="{t["desk_hi"]}" stroke="{o}" stroke-width="1" shape-rendering="crispEdges"/>')
+        art.append(beveled_box(bx0 + wx_off, by0 + 41, 22, 17, t["win_glow"], t["win_hi"], t["warm_sh"], o, 1))
+    art.append(f'<rect x="{bx0+44}" y="{by0+41}" width="24" height="27" fill="{o}" shape-rendering="crispEdges"/>')
+    art.append(f'<rect x="{bx0+46}" y="{by0+43}" width="20" height="25" fill="{t["pot"]}" shape-rendering="crispEdges"/>')
+    art.append(f'<rect x="{bx0+60}" y="{by0+54}" width="3" height="3" fill="{t["warm_hi"]}" shape-rendering="crispEdges"/>')
+    bush = ["..OOOO..", ".OGHHGO.", "OGGGGLGO", "OGGLLLGO", ".OOOOOO."]
+    art.append(draw_sprite(bush, {"O": o, "G": t["secondary"], "H": t["secondary_hi"], "L": t["secondary_sh"]}, 270, 96, scale=4))
+    art.append(f'<rect x="56" y="64" width="4" height="59" fill="{o}" shape-rendering="crispEdges"/>')
+    art.append(f'<rect x="50" y="60" width="16" height="10" fill="{t["win_glow"]}" stroke="{o}" stroke-width="2" shape-rendering="crispEdges"/>')
+    art.append(f'<rect x="46" y="56" width="24" height="4" fill="{o}" shape-rendering="crispEdges"/>')
+    pin = ["..OOOO..", ".OAAAAO.", "OAAHHAAO", "OAAOOAAO", "OAAOOAAO", ".OAAAAO.", "..OAAO..", "...OO..."]
+    art.append(f'<g><animateTransform attributeName="transform" type="translate" values="0,0;0,-5;0,0" dur="2.2s" repeatCount="indefinite"/>{draw_sprite(pin, {"O": o, "A": t["warm"], "H": t["warm_hi"]}, 192, 6, scale=3)}</g>')
 
-    # Cute bushy shrub right of house
-    bush = [
-        "..OOOO..",
-        ".OGHHGO.",
-        "OGGGGLGO",
-        "OGGLLLGO",
-        ".OOOOOO.",
-    ]
-    p.append(draw_sprite(bush, {"O": o, "G": t["secondary"], "H": t["secondary_hi"], "L": t["secondary_sh"]}, sx + 266, sy + sh - 40, scale=4))
-    # Cute pixel streetlamp left of house
-    lx_p = sx + 56
-    p.append(f'<rect x="{lx_p}" y="{sy+sh-74}" width="4" height="62" fill="{o}" shape-rendering="crispEdges"/>')
-    p.append(f'<rect x="{lx_p-6}" y="{sy+sh-78}" width="16" height="10" fill="{t["win_glow"]}" stroke="{o}" stroke-width="2" shape-rendering="crispEdges"/>')
-    p.append(f'<rect x="{lx_p-10}" y="{sy+sh-82}" width="24" height="4" fill="{o}" shape-rendering="crispEdges"/>')
-    if is_dark:
-        p.append(f'<rect x="{lx_p-14}" y="{sy+sh-68}" width="32" height="24" fill="{t["win_glow"]}" opacity="0.16" shape-rendering="crispEdges"/>')
-
-    # Bobbing crisp location map-pin floating above house!
-    pin = [
-        "..OOOO..",
-        ".OAAAAO.",
-        "OAAHHAAO",
-        "OAAOOAAO",
-        "OAAOOAAO",
-        ".OAAAAO.",
-        "..OAAO..",
-        "...OO...",
-    ]
-    p.append(
-        f'<g><animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="2.2s" repeatCount="indefinite"/>'
-        f'{draw_sprite(pin, {"O": o, "A": t["warm"], "H": t["warm_hi"]}, sx + 188, sy + 12, scale=4)}</g>'
-    )
-
-    # Compact integrated metadata footer
-    fy = iy + ih - 44
-    p.append(f'<text x="{ix+12}" y="{fy+13}" font-family="{FONT_MONO}" font-size="13.5" font-weight="700" fill="{t["text"]}">03 · KosHub</text>')
-    p.append(beveled_box(ix + 114, fy - 2, 108, 20, t["secondary"], t["secondary_hi"], t["secondary_sh"], o, 1))
-    p.append(f'<text x="{ix+168}" y="{fy+12}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t["btn_on_sec"]}">ANDROID APP</text>')
-    p.append(f'<text x="{ix+12}" y="{fy+32}" font-family="{FONT_SANS}" font-size="11" fill="{t["muted"]}">Boarding-house search, booking &amp; owner ops.</text>')
-    p.append(f'<text x="{ix+iw-12}" y="{fy+13}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t["accent_sh"] if not is_dark else t["accent"]}">Java · Firebase</text>')
+    p.append(f'<svg x="{sx}" y="{sy}" width="{sw}" height="{sh}" viewBox="0 0 360 134" preserveAspectRatio="xMidYMid slice">{"".join(art)}</svg>')
+    fy = iy + ih - 40
+    p.append(f'<text x="{ix+10}" y="{fy+13}" font-family="{FONT_MONO}" font-size="13" font-weight="700" fill="{t["text"]}">03 · KosHub</text>')
+    p.append(beveled_box(ix + 106, fy - 1, 88, 19, t["secondary"], t["secondary_hi"], t["secondary_sh"], o, 1))
+    p.append(f'<text x="{ix+150}" y="{fy+12}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{t["btn_on_sec"]}">ANDROID</text>')
+    p.append(f'<text x="{ix+10}" y="{fy+31}" font-family="{FONT_SANS}" font-size="11" fill="{t["muted"]}">Boarding-house search, booking &amp; owner ops.</text>')
+    p.append(f'<text x="{ix+iw-10}" y="{fy+13}" text-anchor="end" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t["accent_sh"] if not is_dark else t["accent"]}">Java · Firebase</text>')
 
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-        f'role="img" aria-label="KosHub pixel boarding-house facade card (koshub.apk) — Java, Android, Firebase">'
+        f'role="img" aria-label="03 KosHub — pixel boarding-house facade card (koshub.apk), Java and Firebase">'
         f'{"".join(p)}</svg>'
     )
     save_svg(os.path.join(t["out_dir"], "projects", "koshub-card.svg"), svg)
 
 
 def build_kelana_card(t: dict[str, str]) -> None:
-    """Crisp pixel topographic island & weather-field contour map!"""
-    W, H = 440, 255
+    W, H = 396, 236
     is_dark = t["name"] == "Midnight Vinyl"
     o = t["ink"]
     win_svg, (ix, iy, iw, ih) = retro_window_at(
-        0, 0, W, H, t, "kelana.py", title_icon="chart", title_h=26,
+        0, 4, W, H - 8, t, "kelana.py", title_icon="chart", title_h=24,
         right_tag="04", show_controls=True, body_fill=t["surface"],
     )
     p = [win_svg]
-
-    sx, sy, sw, sh = ix + 10, iy + 8, iw - 20, 152
+    sx, sy, sw, sh = ix + 8, iy + 6, iw - 16, 134
     p.append(f'<rect x="{sx-2}" y="{sy-2}" width="{sw+4}" height="{sh+4}" fill="{o}" shape-rendering="crispEdges"/>')
     p.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="{t["sea_deep"]}" shape-rendering="crispEdges"/>')
 
-    # Crisp stepped pixel topographic island elevation map (40 x 15 grid @ 10px!)
-    cols, rows = 40, 15
+    cols, rows = 36, 13
     cw, ch = sw / cols, sh / rows
-    ramp = (
-        [t["sea_deep"], t["sea_mid"], t["secondary_sh"], t["secondary"], t["warm"], t["pot"]]
-        if not is_dark
-        else [t["sea_deep"], t["sea_mid"], t["secondary_sh"], t["secondary"], t["accent"], t["warm"]]
-    )
+    ramp = [t["sea_deep"], t["sea_mid"], t["secondary_sh"], t["secondary"], t["warm"], t["pot"]] if not is_dark else [t["sea_deep"], t["sea_mid"], t["secondary_sh"], t["secondary"], t["accent"], t["warm"]]
     for ry in range(rows):
         for cx in range(cols):
-            # Two smooth peaks shaping a recognizable coastal topographic island
-            d1 = math.hypot((cx - 14.5) / 10.5, (ry - 7.5) / 5.5)
-            d2 = math.hypot((cx - 26.5) / 8.0, (ry - 6.2) / 5.0)
-            elev = max(1.0 - d1, 0.88 - d2)
-            # Subtle coastal ridge wobble
-            elev += 0.08 * math.sin(cx * 0.55) * math.cos(ry * 0.7)
-            if elev < 0.06:
-                ci = 0
-            elif elev < 0.22:
-                ci = 1
-            elif elev < 0.42:
-                ci = 2
-            elif elev < 0.62:
-                ci = 3
-            elif elev < 0.78:
-                ci = 4
-            else:
-                ci = 5
+            d1 = math.hypot((cx - 13.0) / 9.5, (ry - 6.5) / 5.0)
+            d2 = math.hypot((cx - 24.0) / 7.2, (ry - 5.4) / 4.4)
+            elev = max(1.0 - d1, 0.88 - d2) + 0.08 * math.sin(cx * 0.55) * math.cos(ry * 0.7)
+            ci = 0 if elev < 0.06 else (1 if elev < 0.22 else (2 if elev < 0.42 else (3 if elev < 0.62 else (4 if elev < 0.78 else 5))))
             p.append(f'<rect x="{sx+cx*cw:.1f}" y="{sy+ry*ch:.1f}" width="{cw+0.4:.1f}" height="{ch+0.4:.1f}" fill="{ramp[ci]}" shape-rendering="crispEdges"/>')
-
-    # Crisp dotted coordinate grid overlay
-    for gx in range(sx + 40, sx + sw, 40):
+    for gx in range(sx + 36, sx + sw, 36):
         for gy in range(sy + 14, sy + sh - 18, 16):
             p.append(f'<rect x="{gx}" y="{gy}" width="2" height="2" fill="{t["bevel_hi"]}" opacity="0.45" shape-rendering="crispEdges"/>')
+    for px_s, py_s, dly in [(128, 66, 0.0), (236, 54, 0.8)]:
+        p.append(f'<rect x="{sx+px_s-4}" y="{sy+py_s-4}" width="8" height="8" fill="{t["warm_hi"]}" stroke="{o}" stroke-width="2" shape-rendering="crispEdges"><animate attributeName="opacity" values="1;0.4;1" dur="2.1s" begin="{dly}s" repeatCount="indefinite"/></rect>')
 
-    # Cute sensor pins pulsing subtly across the contour peaks
-    for px_s, py_s, dly in [(142, 74, 0.0), (262, 62, 0.8)]:
-        p.append(
-            f'<rect x="{sx+px_s-4}" y="{sy+py_s-4}" width="8" height="8" fill="{t["warm_hi"]}" stroke="{o}" stroke-width="2" shape-rendering="crispEdges">'
-            f'<animate attributeName="opacity" values="1;0.4;1" dur="2.1s" begin="{dly}s" repeatCount="indefinite"/></rect>'
-        )
-
-    # Top-left thermometer + equation badge
     bx_e, by_e = sx + 8, sy + 8
-    p.append(beveled_box(bx_e, by_e, 142, 26, t["popover"], t["popover_hi"], t["popover_sh"], o, 1))
-    thermo = [
-        ".OO.",
-        "OHHO",
-        "OHRO",
-        "OHRO",
-        "ORRO",
-        "ORRO",
-        ".OO.",
-    ]
-    p.append(draw_sprite(thermo, {"O": o, "H": t["popover_text"], "R": t["warm"]}, bx_e + 8, by_e + 6, scale=2))
-    p.append(f'<text x="{bx_e+24}" y="{by_e+17}" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["popover_text"]}">∇²T = 0 · FDM</text>')
+    p.append(beveled_box(bx_e, by_e, 134, 24, t["popover"], t["popover_hi"], t["popover_sh"], o, 1))
+    thermo = [".OO.", "OHHO", "OHRO", "OHRO", "ORRO", "ORRO", ".OO."]
+    p.append(draw_sprite(thermo, {"O": o, "H": t["popover_text"], "R": t["warm"]}, bx_e + 7, by_e + 5, scale=2))
+    p.append(f'<text x="{bx_e+22}" y="{by_e+16}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t["popover_text"]}">∇²T = 0 · FDM</text>')
 
-    # Bottom crisp color legend bar (LOW -> HIGH — no invented numeric temps!)
-    ly_leg = sy + sh - 22
-    p.append(beveled_box(sx + 8, ly_leg, 168, 16, t["popover"], t["popover_hi"], t["popover_sh"], o, 1))
-    p.append(f'<text x="{sx+16}" y="{ly_leg+11}" font-family="{FONT_MONO}" font-size="8.5" font-weight="700" fill="{t["popover_muted"]}">LOW</text>')
+    ly_leg = sy + sh - 21
+    p.append(beveled_box(sx + 8, ly_leg, 160, 15, t["popover"], t["popover_hi"], t["popover_sh"], o, 1))
+    p.append(f'<text x="{sx+15}" y="{ly_leg+10.5}" font-family="{FONT_MONO}" font-size="8" font-weight="700" fill="{t["popover_muted"]}">LOW</text>')
     for li, lc in enumerate(ramp):
-        p.append(f'<rect x="{sx+40+li*16}" y="{ly_leg+4}" width="14" height="8" fill="{lc}" shape-rendering="crispEdges"/>')
-    p.append(f'<text x="{sx+142}" y="{ly_leg+11}" font-family="{FONT_MONO}" font-size="8.5" font-weight="700" fill="{t["popover_text"]}">HIGH</text>')
+        p.append(f'<rect x="{sx+37+li*15}" y="{ly_leg+4}" width="13" height="7" fill="{lc}" shape-rendering="crispEdges"/>')
+    p.append(f'<text x="{sx+133}" y="{ly_leg+10.5}" font-family="{FONT_MONO}" font-size="8" font-weight="700" fill="{t["popover_text"]}">HIGH</text>')
 
-    # Top-right mini cloud/sun weather chip
-    ws = [
-        "...YYYY...",
-        "..YWWWWY..",
-        ".OOCCOOOO.",
-        "OCCCCCCCCO",
-        ".OOOOOOOO.",
-    ]
-    p.append(beveled_box(sx + sw - 46, sy + 8, 38, 26, t["popover"], t["popover_hi"], t["popover_sh"], o, 1))
-    p.append(draw_sprite(ws, {"Y": t["warm"], "W": t["warm_hi"], "C": t["scene_cloud"], "O": o}, sx + sw - 37, sy + 16, scale=2))
+    ws = ["...YYYY...", "..YWWWWY..", ".OOCCOOOO.", "OCCCCCCCCO", ".OOOOOOOO."]
+    p.append(beveled_box(sx + sw - 44, sy + 8, 36, 24, t["popover"], t["popover_hi"], t["popover_sh"], o, 1))
+    p.append(draw_sprite(ws, {"Y": t["warm"], "W": t["warm_hi"], "C": t["scene_cloud"], "O": o}, sx + sw - 36, sy + 15, scale=2))
 
-    # Compact integrated metadata footer
-    fy = iy + ih - 44
-    p.append(f'<text x="{ix+12}" y="{fy+13}" font-family="{FONT_MONO}" font-size="13.5" font-weight="700" fill="{t["text"]}">04 · KELANA</text>')
-    p.append(beveled_box(ix + 114, fy - 2, 102, 20, t["accent"], t["accent_hi"], t["accent_sh"], o, 1))
-    p.append(f'<text x="{ix+165}" y="{fy+12}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t["btn_on_accent"]}">PYTHON CLI</text>')
-    p.append(f'<text x="{ix+12}" y="{fy+32}" font-family="{FONT_SANS}" font-size="11" fill="{t["muted"]}">2D Laplace air-temperature estimation (Kebumen).</text>')
-    p.append(f'<text x="{ix+iw-12}" y="{fy+13}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t["secondary_sh"] if not is_dark else t["secondary"]}">NumPy · pytest</text>')
+    fy = iy + ih - 40
+    p.append(f'<text x="{ix+10}" y="{fy+13}" font-family="{FONT_MONO}" font-size="13" font-weight="700" fill="{t["text"]}">04 · KELANA</text>')
+    p.append(beveled_box(ix + 106, fy - 1, 90, 19, t["accent"], t["accent_hi"], t["accent_sh"], o, 1))
+    p.append(f'<text x="{ix+151}" y="{fy+12}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{t["btn_on_accent"]}">PYTHON CLI</text>')
+    p.append(f'<text x="{ix+10}" y="{fy+31}" font-family="{FONT_SANS}" font-size="11" fill="{t["muted"]}">2D Laplace air-temperature map (Kebumen).</text>')
+    p.append(f'<text x="{ix+iw-10}" y="{fy+13}" text-anchor="end" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t["secondary_sh"] if not is_dark else t["secondary"]}">NumPy · pytest</text>')
 
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-        f'role="img" aria-label="KELANA crisp pixel topographic contour map card (kelana.py) — Python, NumPy, PyProj, pytest">'
+        f'role="img" aria-label="04 KELANA — pixel topographic contour map card (kelana.py), Python and NumPy">'
         f'{"".join(p)}</svg>'
     )
     save_svg(os.path.join(t["out_dir"], "projects", "kelana-card.svg"), svg)
 
 
 # =============================================================================
-# 10. ROW 3 — UNIFIED STACK & EXPLORING BENTO (900x280)
-# =============================================================================
-# =============================================================================
-# 10. UPGRADE 1 — FULL-WIDTH STACK INVENTORY DECK (900x388) & EXPLORING DOCK (900x112)
+# 9. MODULAR 03 · STACK (2 Core Loadout halves 396x96 + 4 Category Bays 396x132)
 # =============================================================================
 TECH_ICONS_7: dict[str, tuple[list[str], str, str]] = {
     # (7x7 crisp pixel matrix, primary_hex_dark_or_token, secondary_hex)
@@ -1732,353 +1633,232 @@ def render_tech_badge(name: str, x: int, y: int, scale: int, o: str, bg: str) ->
     return "".join(out)
 
 
-def build_tech_arsenal(t: dict[str, str]) -> None:
-    """Full-width 900px Retro Pixel Inventory / Hardware Deck (Core Loadout + 2x2 Bays)."""
-    W, H = 900, 388
-    is_dark = t["name"] == "Midnight Vinyl"
-    o = t["ink"]
-    win_svg, (ix, iy, iw, ih) = retro_window_at(
-        0, 0, W, H, t, "stack.cfg — inventory_deck", title_icon="code", title_h=28,
-        right_tag="EQUIPPED", show_controls=True, body_fill=t["surface"],
-        right_dot_color=t["secondary"],
-    )
-    p = [win_svg]
-
-    # Exact category bay accents per spec
-    bay_accents = {
+def bay_accent_map(is_dark: bool) -> dict[str, tuple[str, str, str]]:
+    return {
         "lang": ("#A89CE8" if is_dark else "#8E7CC3", "#C7BEF3" if is_dark else "#B1A3DC", "#7E72BF" if is_dark else "#6E5FA0"),
         "web":  ("#F0B9A8" if is_dark else "#D47E66", "#F6D4C9" if is_dark else "#E6A08C", "#C78E7C" if is_dark else "#A85D48"),
         "geo":  ("#8BB59E" if is_dark else "#5D8E70", "#AED3BE" if is_dark else "#84B396", "#648E77" if is_dark else "#456E55"),
         "tool": ("#E8C98A" if is_dark else "#C4924A", "#F4DFB0" if is_dark else "#DBB070", "#B89A5E" if is_dark else "#9A6E30"),
     }
 
-    # --- LAYER 1: TOP STRIP — CORE LOADOUT · EQUIPPED (6 RPG/OS inventory slots) ---
-    tray_x, tray_y, tray_w, tray_h = ix + 10, iy + 8, iw - 20, 96
-    p.append(beveled_box(tray_x, tray_y, tray_w, tray_h, t["popover"], t["popover_hi"], t["popover_sh"], o, 2))
-    p.append(
-        f'<rect x="{tray_x+12}" y="{tray_y+10}" width="7" height="7" fill="{t["warm"]}" shape-rendering="crispEdges">'
-        f'<animate attributeName="opacity" values="1;0.35;1" dur="2.1s" repeatCount="indefinite"/></rect>'
-    )
-    p.append(f'<text x="{tray_x+25}" y="{tray_y+17}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="0.08em" fill="{t["popover_text"]}">CORE LOADOUT · EQUIPPED</text>')
-    p.append(f'<text x="{tray_x+tray_w-12}" y="{tray_y+17}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t["popover_muted"]}">6 PRIMARY SLOTS</text>')
 
-    core_slots = [
-        ("TypeScript",   "LANG", "lang"),
-        ("React",        "WEB",  "web"),
-        ("Next.js",      "WEB",  "web"),
-        ("Tailwind CSS", "UI",   "web"),
-        ("Python",       "LANG", "lang"),
-        ("Java",         "LANG", "lang"),
-    ]
-    slot_gap = 10
-    slot_w = (tray_w - 24 - slot_gap * 5) // 6  # ~132px each
-    slot_h = 60
-    for i, (name, role_tag, ak) in enumerate(core_slots):
-        acc, acc_hi, acc_sh = bay_accents[ak]
-        sx = tray_x + 12 + i * (slot_w + slot_gap)
-        sy = tray_y + 26
-        p.append(beveled_box(sx, sy, slot_w, slot_h, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], o, 2))
-        # Glowing top category bar
-        p.append(f'<rect x="{sx+2}" y="{sy+2}" width="{slot_w-4}" height="5" fill="{acc}" shape-rendering="crispEdges"/>')
-        # Tiny corner LED / star dot
-        p.append(f'<rect x="{sx+slot_w-11}" y="{sy+11}" width="5" height="5" fill="{acc}" stroke="{o}" stroke-width="1" shape-rendering="crispEdges"/>')
-        # Crisp 18x18 pixel emblem socket (7x7 @ scale 2 = 14x14 + 4px socket)
-        p.append(render_tech_badge(name, sx + 8, sy + 16, scale=2, o=o, bg=t["popover"] if is_dark else t["surface"]))
-        # Micro category label next to icon
-        p.append(f'<text x="{sx+32}" y="{sy+29}" font-family="{FONT_MONO}" font-size="9" font-weight="700" letter-spacing="0.06em" fill="{t["muted"]}">{role_tag}</text>')
-        # Bold tech name
-        disp_size = 11 if len(name) >= 11 else 12
-        p.append(f'<text x="{sx+9}" y="{sy+50}" font-family="{FONT_MONO}" font-size="{disp_size}" font-weight="700" fill="{t["text"]}">{esc(name)}</text>')
-
-    # --- LAYER 2: 2x2 COLOR-CODED CATEGORY BAYS (ALL 20 VERIFIED TECHNOLOGIES) ---
-    bays = [
-        ("LANGUAGES",     "05", "lang", "code",    ["C", "Java", "Python", "JavaScript", "TypeScript"]),
-        ("WEB & UI",      "06", "web",  "globe",   ["HTML5", "CSS3", "Tailwind CSS", "React", "Next.js", "Vite"]),
-        ("BACKEND & GEO", "04", "geo",  "compass", ["Firebase", "Mapbox GL JS", "D3 Geo", "Three.js"]),
-        ("TOOLS & QA",    "05", "tool", "gear",    ["Git", "GitHub", "Android Studio", "pytest", "Vitest"]),
-    ]
-    by0 = tray_y + tray_h + 10
-    bh_tot = ih - (by0 - iy) - 10
-    bgap_x, bgap_y = 12, 10
-    bw = (iw - 20 - bgap_x) // 2  # ~424px each!
-    bh = (bh_tot - bgap_y) // 2   # ~106px each!
-
-    for idx, (btitle, bcount, ak, bic, items) in enumerate(bays):
-        ci, ri = idx % 2, idx // 2
-        bx = ix + 10 + ci * (bw + bgap_x)
-        by = by0 + ri * (bh + bgap_y)
-        acc, acc_hi, acc_sh = bay_accents[ak]
-        p.append(beveled_box(bx, by, bw, bh, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], o, 2))
-        # Color-coded header strip
-        p.append(f'<rect x="{bx+2}" y="{by+2}" width="{bw-4}" height="28" fill="{t["frame"]}" shape-rendering="crispEdges"/>')
-        p.append(f'<rect x="{bx+2}" y="{by+2}" width="8" height="28" fill="{acc}" shape-rendering="crispEdges"/>')
-        p.append(f'<rect x="{bx+2}" y="{by+30}" width="{bw-4}" height="2" fill="{o}" shape-rendering="crispEdges"/>')
-        # Category icon + bold uppercase label + subtle breathing status LED
-        p.append(draw_sprite(ICONS_12[bic], {"O": o, "A": acc, "F": acc_hi, "S": acc_sh}, bx + 16, by + 8, scale=2))
-        p.append(f'<text x="{bx+44}" y="{by+20}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="{t["text"]}">{esc(btitle)}</text>')
-        p.append(
-            f'<rect x="{bx+bw-58}" y="{by+13}" width="6" height="6" fill="{acc}" stroke="{o}" stroke-width="1" shape-rendering="crispEdges">'
-            f'<animate attributeName="opacity" values="1;0.3;1" dur="{2.0 + idx * 0.35:.2f}s" repeatCount="indefinite"/></rect>'
-        )
-        # Right-aligned count pill
-        p.append(beveled_box(bx + bw - 44, by + 7, 36, 18, acc, acc_hi, acc_sh, o, 1))
-        p.append(f'<text x="{bx+bw-26}" y="{by+19}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t["popover"] if not is_dark else o}">{bcount}</text>')
-
-        # Tactile 3D beveled keycap tiles inside each bay (2 generous rows!)
-        kx, ky = bx + 12, by + 40
-        for item in items:
-            # Crisp dynamic width sized so every single item fits comfortably on 2 rows
-            kw = max(int(len(item) * 7.6 + 44), 68)
-            if kx + kw > bx + bw - 10:
-                kx = bx + 12
-                ky += 36
-            # Drop shadow lip (chunky tactile keycap feel!)
-            p.append(chamfer_rect(kx + 2, ky + 2, kw, 30, c=2, fill=o))
-            p.append(beveled_box(kx, ky, kw, 29, t["surface"] if is_dark else t["surface_hi"], t["bevel_hi"], acc_sh, o, 1))
-            # Thick 2px bottom shadow lip inside keycap
-            p.append(f'<rect x="{kx+2}" y="{ky+25}" width="{kw-4}" height="2" fill="{acc}" opacity="0.7" shape-rendering="crispEdges"/>')
-            # Custom 14x14 pixel emblem socket + bold label
-            p.append(render_tech_badge(item, kx + 6, ky + 5, scale=2, o=o, bg=t["popover"] if is_dark else t["pill_bg"]))
-            p.append(f'<text x="{kx+30}" y="{ky+18}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{t["text"]}">{esc(item)}</text>')
-            kx += kw + 9
-
-    svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-        f'role="img" aria-label="Full-width Retro Pixel Inventory Deck (stack.cfg): 6 Core Loadout slots plus 2x2 color-coded bays across 20 verified technologies">'
-        f'{"".join(p)}</svg>'
-    )
-    save_svg(os.path.join(t["out_dir"], "tech-arsenal.svg"), svg)
-
-
-def build_exploring_radar(t: dict[str, str]) -> None:
-    """Full-width 5-column horizontal pixel-card dock (900x112) above awards."""
-    W, H = 900, 112
-    o = t["ink"]
-    win_svg, (ix, iy, iw, ih) = retro_window_at(
-        0, 0, W, H, t, "exploring.log — active_tracks", title_icon="compass", title_h=24,
-        right_tag="LEARNING", show_controls=False, body_fill=t["surface"],
-        right_dot_color=t["secondary"],
-    )
-    p = [win_svg]
-    tracks = [
-        ("ai",  "AI",            "Intelligence", "accent",    4),
-        ("iot", "IoT",           "Connected",    "secondary", 3),
-        ("sec", "Cybersecurity", "Foundations",  "warm",      3),
-        ("swe", "Software Eng.", "Architecture", "accent",    4),
-        ("num", "Numerical",     "Computing",    "secondary", 4),
-    ]
-    gap = 8
-    cw = (iw - 16 - gap * 4) // 5  # ~167px each!
-    ch = ih - 14
-    for i, (spr, l1, l2, ck, lvl) in enumerate(tracks):
-        cx = ix + 8 + i * (cw + gap)
-        cy = iy + 7
-        p.append(beveled_box(cx, cy, cw, ch, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], o, 1))
-        p.append(f'<rect x="{cx+2}" y="{cy+2}" width="{cw-4}" height="4" fill="{t[ck]}" shape-rendering="crispEdges"/>')
-        spr_pal = {
-            "O": o,
-            "B": t[ck],
-            "H": t[f"{ck}_hi"],
-            "S": t[f"{ck}_sh"],
-            "A": t["warm"],
-            "C": t["popover"],
-            "E": t["warm_hi"],
-            "K": o,
-            "M": t["cat_ear"],
-            "W": t["secondary_hi"],
-        }
-        p.append(draw_sprite(SPRITES_16[spr], spr_pal, cx + 8, cy + (ch - 32) // 2 + 2, scale=2))
-        p.append(f'<text x="{cx+48}" y="{cy+24}" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["text"]}">{esc(l1)}</text>')
-        p.append(f'<text x="{cx+48}" y="{cy+38}" font-family="{FONT_SANS}" font-size="10" fill="{t["muted"]}">{esc(l2)}</text>')
-        # 5-block star/level meter
-        for bi in range(5):
-            col = t[ck] if bi < lvl else t["bar_bg"]
-            p.append(f'<rect x="{cx+48+bi*21}" y="{cy+45}" width="17" height="6" fill="{col}" stroke="{o}" stroke-width="1" shape-rendering="crispEdges"/>')
-        if lvl >= 4:
-            p.append(star4_pixel(cx + cw - 12, cy + 16, 2, t["warm"]))
-
-    svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-        f'role="img" aria-label="Exploring tracks: AI, Internet of Things, Cybersecurity, Software Engineering, and Numerical Computing">'
-        f'{"".join(p)}</svg>'
-    )
-    save_svg(os.path.join(t["out_dir"], "exploring-radar.svg"), svg)
-
-
-# =============================================================================
-# 11. ROW 4 — TELEMETRY DECK (472x195 — EXACT HEIGHT MATCH TO STREAK-STATS 418x195!)
-# =============================================================================
-def build_telemetry_deck(t: dict[str, str]) -> None:
-    W, H = 472, 195
+def build_stack_core(t: dict[str, str], filename: str, header_lbl: str, right_lbl: str, slots: list[tuple[str, str, str]]) -> None:
+    W, H = 396, 96
     is_dark = t["name"] == "Midnight Vinyl"
     o = t["ink"]
+    accents = bay_accent_map(is_dark)
+    p = [
+        chamfer_rect(3, 7, W - 5, H - 10, c=2, fill=o),
+        chamfer_rect(0, 4, W - 3, H - 11, c=2, fill=o),
+        beveled_box(2, 6, W - 7, H - 15, t["popover"], t["popover_hi"], t["popover_sh"], None, 2),
+        f'<rect x="10" y="13" width="6" height="6" fill="{t["warm"]}" shape-rendering="crispEdges"><animate attributeName="opacity" values="1;0.35;1" dur="2.1s" repeatCount="indefinite"/></rect>',
+        f'<text x="21" y="19" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="{t["popover_text"]}">{esc(header_lbl)}</text>',
+        f'<text x="{W-13}" y="19" text-anchor="end" font-family="{FONT_MONO}" font-size="8.5" font-weight="700" fill="{t["popover_muted"]}">{esc(right_lbl)}</text>',
+    ]
+    sw = (W - 27 - 16) // 3  # 117px each!
+    for i, (name, role_tag, ak) in enumerate(slots):
+        acc, acc_hi, acc_sh = accents[ak]
+        sx = 10 + i * (sw + 8)
+        sy = 26
+        p.append(beveled_box(sx, sy, sw, 54, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], o, 2))
+        p.append(f'<rect x="{sx+2}" y="{sy+2}" width="{sw-4}" height="4" fill="{acc}" shape-rendering="crispEdges"/>')
+        p.append(f'<rect x="{sx+sw-10}" y="{sy+10}" width="5" height="5" fill="{acc}" stroke="{o}" stroke-width="1" shape-rendering="crispEdges"/>')
+        p.append(render_tech_badge(name, sx + 7, sy + 12, scale=2, o=o, bg=t["popover"] if is_dark else t["surface"]))
+        p.append(f'<text x="{sx+30}" y="{sy+25}" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{t["muted"]}">{role_tag}</text>')
+        fs = 10.2 if len(name) >= 11 else 11.5
+        p.append(f'<text x="{sx+8}" y="{sy+45}" font-family="{FONT_MONO}" font-size="{fs}" font-weight="700" fill="{t["text"]}">{esc(name)}</text>')
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+        f'role="img" aria-label="{esc(header_lbl)}: {", ".join(s[0] for s in slots)}">{"".join(p)}</svg>'
+    )
+    save_svg(os.path.join(t["out_dir"], filename), svg)
+
+
+def build_stack_bay(t: dict[str, str], filename: str, title: str, count: str, ak: str, bic: str, items: list[str], idx: int) -> None:
+    W, H = 396, 132
+    is_dark = t["name"] == "Midnight Vinyl"
+    o = t["ink"]
+    acc, acc_hi, acc_sh = bay_accent_map(is_dark)[ak]
+    p = [
+        chamfer_rect(3, 7, W - 5, H - 10, c=2, fill=o),
+        chamfer_rect(0, 4, W - 3, H - 11, c=2, fill=o),
+        beveled_box(2, 6, W - 7, H - 15, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], None, 2),
+        # Color-coded header strip
+        f'<rect x="4" y="8" width="{W-11}" height="28" fill="{t["frame"]}" shape-rendering="crispEdges"/>',
+        f'<rect x="4" y="8" width="8" height="28" fill="{acc}" shape-rendering="crispEdges"/>',
+        f'<rect x="4" y="36" width="{W-11}" height="2" fill="{o}" shape-rendering="crispEdges"/>',
+        draw_sprite(ICONS_12[bic], {"O": o, "A": acc, "F": acc_hi, "S": acc_sh}, 18, 14, scale=2),
+        f'<text x="46" y="26" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="{t["text"]}">{esc(title)}</text>',
+        f'<rect x="{W-62}" y="19" width="6" height="6" fill="{acc}" stroke="{o}" stroke-width="1" shape-rendering="crispEdges"><animate attributeName="opacity" values="1;0.3;1" dur="{2.0+idx*0.35:.2f}s" repeatCount="indefinite"/></rect>',
+        beveled_box(W - 48, 13, 34, 18, acc, acc_hi, acc_sh, o, 1),
+        f'<text x="{W-31}" y="25" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t["popover"] if not is_dark else o}">{count}</text>',
+    ]
+    # Tactile 3D beveled keycap chips inside bay (2 spacious rows inside 396px!)
+    kx, ky = 12, 48
+    for item in items:
+        kw = max(int(len(item) * 7.2 + 40), 60)
+        if kx + kw > W - 12:
+            kx = 12
+            ky += 36
+        p.append(chamfer_rect(kx + 2, ky + 2, kw, 29, c=2, fill=o))
+        p.append(beveled_box(kx, ky, kw, 28, t["surface"] if is_dark else t["surface_hi"], t["bevel_hi"], acc_sh, o, 1))
+        p.append(f'<rect x="{kx+2}" y="{ky+24}" width="{kw-4}" height="2" fill="{acc}" opacity="0.72" shape-rendering="crispEdges"/>')
+        p.append(render_tech_badge(item, kx + 5, ky + 5, scale=2, o=o, bg=t["popover"] if is_dark else t["pill_bg"]))
+        p.append(f'<text x="{kx+28}" y="{ky+18}" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["text"]}">{esc(item)}</text>')
+        kx += kw + 8
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+        f'role="img" aria-label="{esc(title)} bay ({count}): {", ".join(items)}">{"".join(p)}</svg>'
+    )
+    save_svg(os.path.join(t["out_dir"], filename), svg)
+
+
+# =============================================================================
+# 10. MODULAR 04 · TELEMETRY (415x203, inner 195px matches streak-stats 375x195!)
+# =============================================================================
+def build_telemetry_deck(t: dict[str, str]) -> None:
+    W, H = 415, 203
+    o = t["ink"]
     win_svg, (ix, iy, iw, ih) = retro_window_at(
-        0, 0, W, H, t, "telemetry.log", title_icon="chart", title_h=24,
+        0, 4, W, 195, t, "telemetry.log", title_icon="chart", title_h=24,
         right_tag="DEC 2026", show_controls=False, body_fill=t["surface"],
     )
     p = [win_svg]
-
-    # 2x2 crisp KPI tiles
     kpis = [
-        ("CONTRIBUTIONS", "339", "past 1 year", "accent"),
-        ("PUBLIC REPOS",  "40",  "4 live",      "secondary"),
-        ("ACTIVE DAYS",   "105", "past 1 year", "warm"),
-        ("BEST STREAK",   "12d", "longest run", "accent"),
+        ("CONTRIBUTIONS", "339", "past 1 yr", "accent"),
+        ("PUBLIC REPOS",  "40",  "4 live",    "secondary"),
+        ("ACTIVE DAYS",   "105", "past 1 yr", "warm"),
+        ("BEST STREAK",   "12d", "longest",   "accent"),
     ]
-    tw = (iw - 22) // 2
+    tw = (iw - 20) // 2
     th = 46
     for idx, (lbl, val, sub, ck) in enumerate(kpis):
         ci, ri = idx % 2, idx // 2
-        tx = ix + 8 + ci * (tw + 6)
+        tx = ix + 7 + ci * (tw + 6)
         ty = iy + 6 + ri * (th + 5)
         p.append(beveled_box(tx, ty, tw, th, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], o, 1))
         p.append(f'<rect x="{tx+2}" y="{ty+2}" width="5" height="{th-4}" fill="{t[ck]}" shape-rendering="crispEdges"/>')
-        p.append(f'<text x="{tx+13}" y="{ty+15}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="0.04em" fill="{t["muted"]}">{lbl}</text>')
-        p.append(f'<text x="{tx+13}" y="{ty+37}" font-family="{FONT_MONO}" font-size="20" font-weight="700" fill="{t["text"]}">{val}</text>')
-        p.append(f'<text x="{tx+tw-10}" y="{ty+35}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t["muted"]}">{sub}</text>')
+        p.append(f'<text x="{tx+12}" y="{ty+15}" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{t["muted"]}">{lbl}</text>')
+        p.append(f'<text x="{tx+12}" y="{ty+37}" font-family="{FONT_MONO}" font-size="19" font-weight="700" fill="{t["text"]}">{val}</text>')
+        p.append(f'<text x="{tx+tw-8}" y="{ty+35}" text-anchor="end" font-family="{FONT_MONO}" font-size="9" fill="{t["muted"]}">{sub}</text>')
 
-    # Bottom sleek stacked primary languages bar (34 verified repos)
     ly = iy + 111
-    lw = iw - 16
-    p.append(beveled_box(ix + 8, ly, lw, 32, t["popover"], t["popover_hi"], t["popover_sh"], o, 1))
-    langs = [
-        ("TS", 26, "accent"),
-        ("HTML", 26, "warm"),
-        ("C", 18, "secondary"),
-        ("Py", 9, "accent_hi"),
-        ("Java", 9, "warm_sh"),
-        ("JS/CSS", 12, "secondary_hi"),
-    ]
-    bx, bw = ix + 16, lw - 16
+    lw = iw - 14
+    p.append(beveled_box(ix + 7, ly, lw, 33, t["popover"], t["popover_hi"], t["popover_sh"], o, 1))
+    langs = [("TS", 26, "accent"), ("HTML", 26, "warm"), ("C", 18, "secondary"), ("Py", 9, "accent_hi"), ("Java", 9, "warm_sh"), ("JS/CSS", 12, "secondary_hi")]
+    bx, bw = ix + 14, lw - 14
     for i, (ln, pct, ck) in enumerate(langs):
-        seg_w = round((pct / 100) * bw)
-        if i == len(langs) - 1:
-            seg_w = (ix + 16 + bw) - bx
+        seg_w = round((pct / 100) * bw) if i < len(langs) - 1 else (ix + 14 + bw) - bx
         p.append(f'<rect x="{bx}" y="{ly+6}" width="{max(seg_w-1, 4)}" height="8" fill="{t[ck]}" shape-rendering="crispEdges"/>')
         bx += seg_w
-    # Legend row below stacked bar
-    lx_t = ix + 16
+    lx_t = ix + 14
     for ln, pct, ck in langs:
-        p.append(f'<rect x="{lx_t}" y="{ly+19}" width="6" height="6" fill="{t[ck]}" shape-rendering="crispEdges"/>')
-        p.append(f'<text x="{lx_t+9}" y="{ly+25}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="{t["popover_text"]}">{ln} {pct}%</text>')
-        lx_t += int(len(f"{ln} {pct}%") * 5.6 + 16)
+        p.append(f'<rect x="{lx_t}" y="{ly+20}" width="5" height="5" fill="{t[ck]}" shape-rendering="crispEdges"/>')
+        p.append(f'<text x="{lx_t+8}" y="{ly+26}" font-family="{FONT_MONO}" font-size="8.2" font-weight="700" fill="{t["popover_text"]}">{ln} {pct}%</text>')
+        lx_t += int(len(f"{ln} {pct}%") * 5.2 + 13)
 
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-        f'role="img" aria-label="Telemetry snapshot Dec 2026: 339 contributions, 40 public repos, 105 active days, 12-day longest streak, and language breakdown">'
+        f'role="img" aria-label="Telemetry snapshot Dec 2026: 339 contributions, 40 public repos, 105 active days, 12-day longest streak">'
         f'{"".join(p)}</svg>'
     )
     save_svg(os.path.join(t["out_dir"], "telemetry-deck.svg"), svg)
 
 
 # =============================================================================
-# 12. ROW 5 — AWARDS SHOWCASE (900x124) & CRISP AMBIENCE STRIP (900x84)
+# 11. MODULAR 05 · EXPLORING (5x 148x112) & AWARDS (2x 396x104) & SKYLINE (800x82)
 # =============================================================================
-def build_achievements(t: dict[str, str]) -> None:
-    W, H = 900, 124
-    is_dark = t["name"] == "Midnight Vinyl"
+def build_explore_card(t: dict[str, str], filename: str, spr: str, l1: str, l2: str, ck: str, lvl: int) -> None:
+    W, H = 148, 112
     o = t["ink"]
-    win_svg, (ix, iy, iw, ih) = retro_window_at(
-        0, 0, W, H, t, "achievements", title_icon="trophy", title_h=24,
-        right_tag="2026", show_controls=False, body_fill=t["surface"],
-    )
-    p = [win_svg]
-    cw = (iw - 26) // 2
-    cards = [
-        (ix + 9,       SPRITE_TROPHY_20, "AWARD · 2026",      "1st Place · SEFEST 2026",    "SIAGA · Aerial Geospatial Platform (SDG 9)",   "warm"),
-        (ix + 17 + cw, SPRITE_MEDAL_20,  "PROGRAM · ONGOING", "Samsung Innovation Campus",  "SIC8 Indonesia · Selected Participant (2026)", "secondary"),
+    p = [
+        chamfer_rect(3, 7, W - 5, H - 10, c=2, fill=o),
+        chamfer_rect(0, 4, W - 3, H - 11, c=2, fill=o),
+        beveled_box(2, 6, W - 7, H - 15, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], None, 2),
+        f'<rect x="4" y="8" width="{W-11}" height="4" fill="{t[ck]}" shape-rendering="crispEdges"/>',
     ]
-    for cx, spr, tag, title, sub, ck in cards:
-        cy, ch = iy + 7, ih - 14
-        p.append(beveled_box(cx, cy, cw, ch, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], o, 2))
-        p.append(f'<rect x="{cx+2}" y="{cy+2}" width="7" height="{ch-4}" fill="{t[ck]}" shape-rendering="crispEdges"/>')
-        p.append(beveled_box(cx + 18, cy + 10, 50, 50, t["popover"] if is_dark else t["surface"], t["bevel_hi"], t["bevel_sh"], o, 2))
-        spr_pal = {
-            "O": o,
-            "F": t[ck],
-            "H": t[f"{ck}_hi"],
-            "S": t[f"{ck}_sh"],
-            "A": t["warm"] if ck == "secondary" else t["accent"],
-            "B": t["accent"],
-            "W": t["warm_hi"],
-        }
-        p.append(draw_sprite(spr, spr_pal, cx + 23, cy + 17, scale=2))
-        p.append(f'<text x="{cx+80}" y="{cy+20}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="{t[f"{ck}_sh"] if not is_dark else t[ck]}">{tag}</text>')
-        p.append(pixel_text_path(title, cx + 80, cy + 28, scale=2, gap=1, fill=t["text"]))
-        p.append(f'<text x="{cx+80}" y="{cy+57}" font-family="{FONT_SANS}" font-size="11" fill="{t["muted"]}">{esc(sub)}</text>')
-        p.append(
-            f'<g><animate attributeName="opacity" values="0.5;1;0.5" dur="2.6s" repeatCount="indefinite"/>'
-            f'{star5_pixel(cx + cw - 20, cy + 18, 2, t["warm"], o)}</g>'
-        )
+    spr_pal = {
+        "O": o, "B": t[ck], "H": t[f"{ck}_hi"], "S": t[f"{ck}_sh"],
+        "A": t["warm"], "C": t["popover"], "E": t["warm_hi"], "K": o,
+        "M": t["cat_ear"], "W": t["secondary_hi"],
+    }
+    p.append(draw_sprite(SPRITES_16[spr], spr_pal, (W - 32) // 2 - 1, 18, scale=2))
+    p.append(f'<text x="{(W-3)//2}" y="66" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{t["text"]}">{esc(l1)}</text>')
+    p.append(f'<text x="{(W-3)//2}" y="80" text-anchor="middle" font-family="{FONT_SANS}" font-size="10" fill="{t["muted"]}">{esc(l2)}</text>')
+    for bi in range(5):
+        col = t[ck] if bi < lvl else t["bar_bg"]
+        p.append(f'<rect x="{18+bi*22}" y="87" width="18" height="7" fill="{col}" stroke="{o}" stroke-width="1" shape-rendering="crispEdges"/>')
+    if lvl >= 4:
+        p.append(star4_pixel(W - 18, 22, 2, t["warm"]))
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-        f'role="img" aria-label="Achievements: 1st Place SEFEST 2026 (SIAGA) and Samsung Innovation Campus 2026 (SIC8 Indonesia)">'
-        f'{"".join(p)}</svg>'
+        f'role="img" aria-label="Exploring {esc(l1)} — {esc(l2)}">{"".join(p)}</svg>'
     )
-    save_svg(os.path.join(t["out_dir"], "achievements-showcase.svg"), svg)
+    save_svg(os.path.join(t["out_dir"], filename), svg)
 
 
-def build_ambience_strip(t: dict[str, str]) -> None:
-    """Crisp pixel neighborhood skyline — evening rooftops (dark) / breezy daytime (light)!"""
-    W, H = 900, 84
+def build_award_card(t: dict[str, str], filename: str, spr: list[str], tag: str, title: str, sub: str, ck: str) -> None:
+    W, H = 396, 104
     is_dark = t["name"] == "Midnight Vinyl"
     o = t["ink"]
     p = [
-        chamfer_rect(3, 3, W - 5, H - 4, c=2, fill=o),
-        chamfer_rect(0, 0, W - 3, H - 3, c=2, fill=o),
-        beveled_box(2, 2, W - 7, H - 7, t["frame"], t["bevel_hi"], t["bevel_sh"], None, 2),
-        f'<rect x="6" y="6" width="{W-15}" height="{H-15}" fill="{o}" shape-rendering="crispEdges"/>',
-        f'<rect x="8" y="8" width="{W-19}" height="{H-19}" fill="{t["scene_sky"]}" shape-rendering="crispEdges"/>',
-        f'<rect x="8" y="38" width="{W-19}" height="35" fill="{t["scene_sky2"]}" shape-rendering="crispEdges"/>',
+        chamfer_rect(3, 7, W - 5, H - 10, c=2, fill=o),
+        chamfer_rect(0, 4, W - 3, H - 11, c=2, fill=o),
+        beveled_box(2, 6, W - 7, H - 15, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], None, 2),
+        f'<rect x="4" y="8" width="8" height="{H-19}" fill="{t[ck]}" shape-rendering="crispEdges"/>',
+        beveled_box(20, 22, 54, 54, t["popover"] if is_dark else t["surface"], t["bevel_hi"], t["bevel_sh"], o, 2),
     ]
-    # Dither band across horizon
+    spr_pal = {"O": o, "F": t[ck], "H": t[f"{ck}_hi"], "S": t[f"{ck}_sh"], "A": t["warm"] if ck == "secondary" else t["accent"], "B": t["accent"], "W": t["warm_hi"]}
+    p.append(draw_sprite(spr, spr_pal, 27, 30, scale=2))
+    p.append(f'<text x="86" y="34" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="{t[f"{ck}_sh"] if not is_dark else t[ck]}">{esc(tag)}</text>')
+    p.append(pixel_text_path(title, 86, 44, scale=2, gap=1, fill=t["text"]))
+    p.append(f'<text x="86" y="74" font-family="{FONT_SANS}" font-size="11" fill="{t["muted"]}">{esc(sub)}</text>')
+    p.append(f'<g><animate attributeName="opacity" values="0.5;1;0.5" dur="2.6s" repeatCount="indefinite"/>{star5_pixel(W - 22, 24, 2, t["warm"], o)}</g>')
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+        f'role="img" aria-label="{esc(title + " — " + sub)}">{"".join(p)}</svg>'
+    )
+    save_svg(os.path.join(t["out_dir"], filename), svg)
+
+
+def build_ambience_strip(t: dict[str, str]) -> None:
+    W, H = 800, 82
+    is_dark = t["name"] == "Midnight Vinyl"
+    o = t["ink"]
+    p = [
+        chamfer_rect(3, 3, W - 5, H - 5, c=2, fill=o),
+        chamfer_rect(0, 0, W - 3, H - 4, c=2, fill=o),
+        beveled_box(2, 2, W - 7, H - 8, t["frame"], t["bevel_hi"], t["bevel_sh"], None, 2),
+        f'<rect x="6" y="6" width="{W-15}" height="{H-16}" fill="{o}" shape-rendering="crispEdges"/>',
+        f'<rect x="8" y="8" width="{W-19}" height="{H-20}" fill="{t["scene_sky"]}" shape-rendering="crispEdges"/>',
+        f'<rect x="8" y="38" width="{W-19}" height="32" fill="{t["scene_sky2"]}" shape-rendering="crispEdges"/>',
+    ]
     for hx in range(8, W - 12, 12):
         p.append(f'<rect x="{hx}" y="34" width="6" height="4" fill="{t["scene_sky2"]}" shape-rendering="crispEdges"/>')
-
-    # Clip sky contents cleanly inside window border so stars/clouds never touch frame
-    sky_clip = f'<clipPath id="skyStripClip"><rect x="8" y="8" width="{W-19}" height="{H-19}"/></clipPath>'
+    sky_clip = f'<clipPath id="skyStripClip"><rect x="8" y="8" width="{W-19}" height="{H-20}"/></clipPath>'
     sky = []
     if is_dark:
         moon = ["..YY.", ".YYY.", "YYO..", ".YYY.", "..YY."]
-        sky.append(draw_sprite(moon, {"Y": t["warm_hi"], "O": t["warm"]}, 814, 15, scale=4))
-        for stx, sty, dly in [(62, 20, 0.0), (154, 26, 0.7), (288, 18, 1.2), (432, 24, 0.4), (566, 19, 0.9), (684, 26, 1.5), (754, 21, 0.3)]:
-            sky.append(
-                f'<g><animate attributeName="opacity" values="0.3;1;0.3" dur="2.8s" begin="{dly}s" repeatCount="indefinite"/>'
-                f'{star4_pixel(stx, sty, 2, t["warm_hi"])}</g>'
-            )
+        sky.append(draw_sprite(moon, {"Y": t["warm_hi"], "O": t["warm"]}, 720, 14, scale=4))
+        for stx, sty, dly in [(54, 19, 0.0), (144, 24, 0.7), (266, 17, 1.2), (394, 23, 0.4), (518, 18, 0.9), (636, 24, 1.5)]:
+            sky.append(f'<g><animate attributeName="opacity" values="0.3;1;0.3" dur="2.8s" begin="{dly}s" repeatCount="indefinite"/>{star4_pixel(stx, sty, 2, t["warm_hi"])}</g>')
     else:
         sun = [".HHH.", "HWWWH", "HWWWH", "HWWWH", ".HHH."]
-        sky.append(draw_sprite(sun, {"H": t["warm"], "W": t["warm_hi"]}, 812, 14, scale=4))
+        sky.append(draw_sprite(sun, {"H": t["warm"], "W": t["warm_hi"]}, 718, 14, scale=4))
         cloud = [".CCCC.", "CCCCCC", "SSSSSS"]
-        for cx0, cy0, dx_m in [(96, 16, 18), (356, 14, -16), (620, 17, 14)]:
-            sky.append(
-                f'<g>{draw_sprite(cloud, {"C": t["scene_cloud"], "S": t["scene_sky2"]}, cx0, cy0, scale=4)}'
-                f'<animateTransform attributeName="transform" type="translate" values="0,0;{dx_m},0;0,0" dur="14s" repeatCount="indefinite"/></g>'
-            )
-        # Cute tiny drifting pixel bird
+        for cx0, cy0, dx_m in [(86, 15, 16), (324, 13, -15), (560, 16, 13)]:
+            sky.append(f'<g>{draw_sprite(cloud, {"C": t["scene_cloud"], "S": t["scene_sky2"]}, cx0, cy0, scale=4)}<animateTransform attributeName="transform" type="translate" values="0,0;{dx_m},0;0,0" dur="14s" repeatCount="indefinite"/></g>')
         bird = ["O...O", ".O.O.", "..O.."]
-        sky.append(
-            f'<g>{draw_sprite(bird, {"O": o}, 248, 22, scale=2)}'
-            f'<animateTransform attributeName="transform" type="translate" values="0,0;48,-4;0,0" dur="10s" repeatCount="indefinite"/></g>'
-        )
+        sky.append(f'<g>{draw_sprite(bird, {"O": o}, 224, 21, scale=2)}<animateTransform attributeName="transform" type="translate" values="0,0;44,-4;0,0" dur="10s" repeatCount="indefinite"/></g>')
     p.append(f'<g clip-path="url(#skyStripClip)">{"".join(sky)}</g>')
 
-    # Distinct gabled & stepped cozy rooftops + glowing peach-amber windows + trees
     houses = [
-        (16,  56, 30, "roof", True),
-        (80,  46, 38, "wall_stucco", False),
-        (140, 62, 34, "roof", True),
-        (220, 50, 44, "wall_stucco", False),
-        (286, 58, 30, "roof", False),
-        (366, 66, 40, "wall_stucco", True),
-        (450, 52, 32, "roof", False),
-        (518, 60, 42, "wall_stucco", True),
-        (600, 48, 34, "roof", False),
-        (666, 64, 38, "wall_stucco", True),
-        (746, 52, 30, "roof", False),
-        (808, 68, 32, "wall_stucco", True),
+        (16, 52, 28, "roof", True), (76, 44, 36, "wall_stucco", False), (132, 58, 32, "roof", True),
+        (206, 46, 40, "wall_stucco", False), (266, 54, 28, "roof", False), (336, 62, 38, "wall_stucco", True),
+        (414, 50, 30, "roof", False), (478, 56, 39, "wall_stucco", True), (552, 46, 32, "roof", False),
+        (614, 60, 36, "wall_stucco", True), (690, 48, 28, "roof", False), (744, 42, 30, "wall_stucco", True),
     ]
-    base_y = 73
+    base_y = 70
     for hx0, hw0, hh0, col_k, gabled in houses:
         top_y = base_y - hh0
         bcol = t["wall_stucco"] if col_k == "wall_stucco" else t["scene"]
@@ -2086,48 +1866,37 @@ def build_ambience_strip(t: dict[str, str]) -> None:
         p.append(f'<rect x="{hx0}" y="{top_y}" width="{hw0}" height="{hh0}" fill="{bcol}" shape-rendering="crispEdges"/>')
         if gabled:
             p.append(f'<rect x="{hx0-4}" y="{top_y-4}" width="{hw0+8}" height="6" fill="{t["roof"]}" stroke="{o}" stroke-width="2" shape-rendering="crispEdges"/>')
-            p.append(f'<rect x="{hx0+6}" y="{top_y-10}" width="{hw0-12}" height="6" fill="{t["roof_hi"]}" stroke="{o}" stroke-width="2" shape-rendering="crispEdges"/>')
+            p.append(f'<rect x="{hx0+6}" y="{top_y-9}" width="{hw0-12}" height="5" fill="{t["roof_hi"]}" stroke="{o}" stroke-width="2" shape-rendering="crispEdges"/>')
         else:
             p.append(f'<rect x="{hx0-2}" y="{top_y-3}" width="{hw0+4}" height="4" fill="{t["frame"]}" stroke="{o}" stroke-width="1" shape-rendering="crispEdges"/>')
-        # Warm glowing windows
-        for wx_o in range(hx0 + 8, hx0 + hw0 - 12, 16):
-            for wy_o in range(top_y + 8, base_y - 12, 14):
+        for wx_o in range(hx0 + 8, hx0 + hw0 - 12, 15):
+            for wy_o in range(top_y + 8, base_y - 11, 13):
                 p.append(f'<rect x="{wx_o}" y="{wy_o}" width="8" height="8" fill="{t["win_glow"]}" stroke="{o}" stroke-width="1" shape-rendering="crispEdges"/>')
-
-    # Crisp round pixel trees nestled between houses
-    tree = [
-        "..OO..",
-        ".OGHO.",
-        "OGGGGO",
-        "OGLLGO",
-        "..TT..",
-    ]
-    for tx_t in [126, 202, 344, 498, 582, 722, 786]:
+    tree = ["..OO..", ".OGHO.", "OGGGGO", "OGLLGO", "..TT.."]
+    for tx_t in [116, 188, 318, 460, 534, 670]:
         p.append(draw_sprite(tree, {"O": o, "G": t["secondary"], "H": t["secondary_hi"], "L": t["secondary_sh"], "T": t["desk_sh"]}, tx_t, base_y - 20, scale=4))
-
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-        f'role="img" aria-label="Crisp pixel neighborhood skyline ambience strip ({t["name"]})">'
-        f'<defs>{sky_clip}</defs>'
-        f'{"".join(p)}</svg>'
+        f'role="img" aria-label="Crisp pixel neighborhood skyline ({t["name"]})">'
+        f'<defs>{sky_clip}</defs>{"".join(p)}</svg>'
     )
     save_svg(os.path.join(t["out_dir"], "ambience-strip.svg"), svg)
 
 
 # =============================================================================
-# 13. ROW 6 — CONNECT BUTTONS (216x52) & COMPACT OS TASKBAR FOOTER (900x44)
+# 12. CONNECT BUTTONS (192x56) & COMPACT MOBILE-CRISP FOOTER (800x44)
 # =============================================================================
 def build_connect_button(t: dict[str, str], filename: str, label: str, sub: str, icon: str, ck: str) -> None:
-    W, H = 216, 52
+    W, H = 192, 56
     o = t["ink"]
     p = [
-        chamfer_rect(3, 3, W - 4, H - 4, c=2, fill=o),
-        chamfer_rect(0, 0, W - 4, H - 4, c=2, fill=o),
-        beveled_box(2, 2, W - 8, H - 8, t["frame"], t["bevel_hi"], t["bevel_sh"], None, 2),
-        beveled_box(9, 9, 32, 32, t[ck], t[f"{ck}_hi"], t[f"{ck}_sh"], o, 1),
-        draw_sprite(ICONS_12[icon], {"O": o, "A": t["btn_on_accent"] if ck == "accent" else t["btn_on_sec"], "F": t["warm_hi"], "S": t["secondary"]}, 13, 17, scale=2),
-        f'<text x="50" y="23" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" fill="{t["text"]}">{esc(label)}</text>',
-        f'<text x="50" y="38" font-family="{FONT_MONO}" font-size="9.5" fill="{t["muted"]}">{esc(sub)}</text>',
+        chamfer_rect(3, 7, W - 4, H - 9, c=2, fill=o),
+        chamfer_rect(0, 4, W - 4, H - 10, c=2, fill=o),
+        beveled_box(2, 6, W - 8, H - 14, t["frame"], t["bevel_hi"], t["bevel_sh"], None, 2),
+        beveled_box(8, 12, 30, 30, t[ck], t[f"{ck}_hi"], t[f"{ck}_sh"], o, 1),
+        draw_sprite(ICONS_12[icon], {"O": o, "A": t["btn_on_accent"] if ck == "accent" else t["btn_on_sec"], "F": t["warm_hi"], "S": t["secondary"]}, 11, 19, scale=2),
+        f'<text x="45" y="25" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{t["text"]}">{esc(label)}</text>',
+        f'<text x="45" y="38" font-family="{FONT_MONO}" font-size="9" fill="{t["muted"]}">{esc(sub)}</text>',
     ]
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
@@ -2137,20 +1906,19 @@ def build_connect_button(t: dict[str, str], filename: str, label: str, sub: str,
 
 
 def build_footer(t: dict[str, str]) -> None:
-    W, H = 900, 44
+    W, H = 800, 44
     o = t["ink"]
     p = [
-        chamfer_rect(3, 3, W - 5, H - 4, c=2, fill=o),
-        chamfer_rect(0, 0, W - 3, H - 3, c=2, fill=o),
-        beveled_box(2, 2, W - 7, H - 7, t["frame"], t["bevel_hi"], t["bevel_sh"], None, 2),
-        beveled_box(8, 7, W - 19, H - 17, t["popover"], t["popover_hi"], t["popover_sh"], o, 1),
+        chamfer_rect(3, 3, W - 5, H - 5, c=2, fill=o),
+        chamfer_rect(0, 0, W - 3, H - 4, c=2, fill=o),
+        beveled_box(2, 2, W - 7, H - 8, t["frame"], t["bevel_hi"], t["bevel_sh"], None, 2),
+        beveled_box(8, 7, W - 19, H - 18, t["popover"], t["popover_hi"], t["popover_sh"], o, 1),
         f'<rect x="18" y="17" width="7" height="7" fill="{t["secondary"]}" shape-rendering="crispEdges"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></rect>',
-        f'<text x="32" y="24" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["popover_text"]}">status: open_to_collaborate</text>',
-        # Right star progress bar + tagline
-        beveled_box(556, 16, 130, 10, t["popover_sh"], o, t["popover_hi"], o, 1),
-        f'<rect x="558" y="18" width="126" height="6" fill="{t["accent"]}" shape-rendering="crispEdges"/>',
-        star5_pixel(684, 21, 2, t["warm"], o),
-        f'<text x="876" y="24" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["warm"]}">Build. Learn. Innovate.</text>',
+        f'<text x="32" y="24" font-family="{FONT_MONO}" font-size="12" font-weight="700" fill="{t["popover_text"]}">status: open_to_collaborate</text>',
+        beveled_box(464, 16, 118, 9, t["popover_sh"], o, t["popover_hi"], o, 1),
+        f'<rect x="466" y="18" width="114" height="5" fill="{t["accent"]}" shape-rendering="crispEdges"/>',
+        star5_pixel(580, 20, 2, t["warm"], o),
+        f'<text x="776" y="24" text-anchor="end" font-family="{FONT_MONO}" font-size="12" font-weight="700" fill="{t["warm"]}">Build. Learn. Innovate.</text>',
     ]
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
@@ -2161,10 +1929,12 @@ def build_footer(t: dict[str, str]) -> None:
 
 def generate_theme(key: str) -> None:
     t = THEMES[key]
-    print(f"\n=== Generating {key.upper()} ({t['name']}) ===")
+    print(f"\n=== Generating MODULAR {key.upper()} ({t['name']}) ===")
     os.makedirs(t["out_dir"], exist_ok=True)
-    build_hero(t)
-    # 6 tactile pixel nav tabs
+    # 0. Split Hero
+    build_hero_info(t)
+    build_hero_scene_card(t)
+    # 1. Nav Dock (6 x 124)
     for fname, lbl, ic, ck in [
         ("nav-about.svg",   "About",   "person",  "secondary"),
         ("nav-works.svg",   "Works",   "folder",  "accent"),
@@ -2175,35 +1945,44 @@ def generate_theme(key: str) -> None:
     ]:
         build_nav_tab(t, fname, lbl, ic, ck)
     build_divider(t)
-    # Slim section headers
+    # Mobile-crisp headers (800x44)
     build_section_header(t, "header-works.svg",     "02", "projects.dir",  "2x2 SHOWCASE",      "folder", "accent")
     build_section_header(t, "header-stack.svg",     "03", "stack.cfg",     "20 TOOLS · 4 BAYS", "code",   "accent")
     build_section_header(t, "header-telemetry.svg", "04", "telemetry.log", "DEC 2026 + LIVE",   "chart",  "secondary")
     build_section_header(t, "header-exploring.svg", "05", "awards.mem",    "SEFEST · SIC8",     "trophy", "warm")
     build_section_header(t, "header-connect.svg",   "06", "connect.lnk",   "SAY HELLO",         "mail",   "accent")
-    # Unified Bento + Full-Width Showcases
-    build_about_bento(t)
-    build_tech_arsenal(t)
-    build_exploring_radar(t)
-    # Project cards (real captures @ 2x + crisp pixel-art cards)
+    # 2. Split 01 · About
+    build_profile_spotlight(t)
+    build_terminal_about(t)
+    # 3. 02 · Projects (2x2 modular)
     siaga_veil = (22, 25, 38, 28) if key == "dark" else None
     nusa_veil = (234, 227, 213, 24) if key == "light" else None
-    build_project_browser_png(
-        t, "siaga-raw.png", "siaga-card.png",
-        "siaga-web.vercel.app", "01 · SIAGA", "1ST · SEFEST 2026",
-        ["React", "Vite", "Three.js"], "warm", veil_rgba=siaga_veil,
-    )
-    build_project_browser_png(
-        t, "nusantara-raw.png", "nusantara-card.png",
-        "nusantaraya.vercel.app", "02 · NUSANTARAYA", "LIVE PROTOTYPE",
-        ["Next.js", "TS", "D3 Geo"], "secondary", veil_rgba=nusa_veil,
-    )
+    build_project_browser_png(t, "siaga-raw.png", "siaga-card.png", "siaga-web.vercel.app", "01 · SIAGA", "1ST · SEFEST 2026", ["React", "Vite", "Three.js"], "warm", veil_rgba=siaga_veil)
+    build_project_browser_png(t, "nusantara-raw.png", "nusantara-card.png", "nusantaraya.vercel.app", "02 · NUSANTARAYA", "LIVE PROTOTYPE", ["Next.js", "TS", "D3 Geo"], "secondary", veil_rgba=nusa_veil)
     build_koshub_card(t)
     build_kelana_card(t)
-    # Telemetry + Awards + Skyline + Connect + Taskbar Footer
+    # 4. 03 · Modular Stack (2 Core halves + 4 color-coded bays)
+    build_stack_core(t, "stack-core-1.svg", "CORE LOADOUT", "PRIMARY 1-3", [("TypeScript", "LANG", "lang"), ("React", "WEB", "web"), ("Next.js", "WEB", "web")])
+    build_stack_core(t, "stack-core-2.svg", "EQUIPPED", "PRIMARY 4-6", [("Tailwind CSS", "UI", "web"), ("Python", "LANG", "lang"), ("Java", "LANG", "lang")])
+    build_stack_bay(t, "stack-languages.svg", "LANGUAGES",     "05", "lang", "code",    ["C", "Java", "Python", "JavaScript", "TypeScript"], 0)
+    build_stack_bay(t, "stack-web.svg",       "WEB & UI",      "06", "web",  "globe",   ["HTML5", "CSS3", "Tailwind CSS", "React", "Next.js", "Vite"], 1)
+    build_stack_bay(t, "stack-backend.svg",   "BACKEND & GEO", "04", "geo",  "compass", ["Firebase", "Mapbox GL JS", "D3 Geo", "Three.js"], 2)
+    build_stack_bay(t, "stack-tools.svg",     "TOOLS & QA",    "05", "tool", "gear",    ["Git", "GitHub", "pytest", "Android Studio", "Vitest"], 3)
+    # 5. 04 · Telemetry
     build_telemetry_deck(t)
-    build_achievements(t)
+    # 6. 05 · Modular Exploring (5 x 148) + Modular Awards (2 x 396) + Skyline
+    for fn, sp, l1, l2, ck, lv in [
+        ("explore-ai.svg",    "ai",  "AI",            "Intelligence", "accent",    4),
+        ("explore-iot.svg",   "iot", "IoT",           "Connected",    "secondary", 3),
+        ("explore-cyber.svg", "sec", "Cybersecurity", "Foundations",  "warm",      3),
+        ("explore-swe.svg",   "swe", "Software Eng.", "Architecture", "accent",    4),
+        ("explore-num.svg",   "num", "Numerical",     "Computing",    "secondary", 4),
+    ]:
+        build_explore_card(t, fn, sp, l1, l2, ck, lv)
+    build_award_card(t, "award-sefest.svg", SPRITE_TROPHY_20, "AWARD · 2026",      "1st Place · SEFEST",       "SIAGA · Aerial Geospatial Platform",   "warm")
+    build_award_card(t, "award-sic8.svg",   SPRITE_MEDAL_20,  "PROGRAM · ONGOING", "Samsung Innovation",       "SIC8 Indonesia · Participant (2026)",  "secondary")
     build_ambience_strip(t)
+    # 7. 06 · Connect (4 x 192) + Footer
     build_connect_button(t, "btn-github.svg",    "GitHub",      "@heyimflh",        "github",  "accent")
     build_connect_button(t, "btn-linkedin.svg",  "LinkedIn",    "muhammad-fakhri",  "link",    "secondary")
     build_connect_button(t, "btn-siaga.svg",     "SIAGA Demo",  "siaga-web.vercel", "globe",   "warm")
@@ -2214,4 +1993,4 @@ def generate_theme(key: str) -> None:
 if __name__ == "__main__":
     generate_theme("dark")
     generate_theme("light")
-    print("\nAll Retro Pixel OS dual-theme Bento assets generated cleanly!")
+    print("\nAll modular responsive Retro Pixel OS assets generated cleanly!")

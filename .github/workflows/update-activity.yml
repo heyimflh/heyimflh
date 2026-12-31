@@ -26,19 +26,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate live activity.scope SVGs
+      - name: Generate live modular activity.scope SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/generate_activity.py
 
       - name: Commit and push updated activity assets
         run: |
-          if git diff --quiet assets/activity-live.svg assets/light/activity-live.svg scripts/activity_cache.json; then
+          if git diff --quiet assets/activity-heatmap.svg assets/activity-eq.svg assets/light/activity-heatmap.svg assets/light/activity-eq.svg scripts/activity_cache.json; then
             echo "No activity changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/activity-live.svg assets/light/activity-live.svg scripts/activity_cache.json
-          git commit -m "chore: refresh live activity.scope [skip ci]"
+          git add assets/activity-heatmap.svg assets/activity-eq.svg assets/light/activity-heatmap.svg assets/light/activity-eq.svg scripts/activity_cache.json
+          git commit -m "chore: refresh modular activity.scope [skip ci]"
           git push
