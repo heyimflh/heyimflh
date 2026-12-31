@@ -1632,65 +1632,249 @@ def build_kelana_card(t: dict[str, str]) -> None:
 # =============================================================================
 # 10. ROW 3 — UNIFIED STACK & EXPLORING BENTO (900x280)
 # =============================================================================
-def build_stack_exploring_bento(t: dict[str, str]) -> None:
-    W, H = 900, 280
+# =============================================================================
+# 10. UPGRADE 1 — FULL-WIDTH STACK INVENTORY DECK (900x388) & EXPLORING DOCK (900x112)
+# =============================================================================
+TECH_ICONS_7: dict[str, tuple[list[str], str, str]] = {
+    # (7x7 crisp pixel matrix, primary_hex_dark_or_token, secondary_hex)
+    "C": (
+        [".#####.", "##...##", "##.....", "##.....", "##.....", "##...##", ".#####."],
+        "#7EA6E0", "#A8C6F2",
+    ),
+    "Java": (
+        ["..A.A..", ".A.A...", ".#####.", "#.###.#", "#.#####", ".#####.", ".#####."],
+        "#E69C73", "#8BB5D9",
+    ),
+    "Python": (
+        [".####..", ".#A###.", "#####..", "..AA##.", "..####.", ".##A#..", "..###.."],
+        "#6BA3D6", "#F0CF7A",
+    ),
+    "JavaScript": (
+        ["#######", "#.##.##", "#.##.##", "#.#.###", "##...##", "#.#.##.", "#######"],
+        "#F0CF7A", "#243447",
+    ),
+    "TypeScript": (
+        ["#######", "###.###", "#..##.#", "##.#.##", "##.##.#", "##.#.##", "#######"],
+        "#6FA3DF", "#F4EDE4",
+    ),
+    "HTML5": (
+        ["#######", "#AAAAA#", "#A#####", "#AAAAA#", "##.###A", "#AAAAA#", "..###.."],
+        "#E0846A", "#F6D4C9",
+    ),
+    "CSS3": (
+        ["#######", "#AAAAA#", "#####A#", "#AAAAA#", "#####A#", "#AAAAA#", "..###.."],
+        "#72A6D8", "#CFE2F6",
+    ),
+    "Tailwind CSS": (
+        [".......", ".###...", "##.##..", "...###.", ".###...", "##.##..", "......."],
+        "#6FC3C9", "#A8E1E6",
+    ),
+    "React": (
+        ["..#.#..", ".#.A.#.", "#..#..#", ".#AAA#.", "#..#..#", ".#.A.#.", "..#.#.."],
+        "#78C9E8", "#DDF3FA",
+    ),
+    "Next.js": (
+        [".#####.", "#A###A#", "#AA##A#", "#A#A#A#", "#A##AA#", "#A###A#", ".#####."],
+        "#3A4F6B", "#F4EDE4",
+    ),
+    "Vite": (
+        ["..####.", ".###A..", "###A...", ".###A..", "...##..", "..#....", ".#....."],
+        "#A89CE8", "#F6CF7A",
+    ),
+    "Firebase": (
+        ["..#....", ".###.#.", ".##A##.", "##AAA##", "#AAAAA#", ".#####.", "..###.."],
+        "#E89664", "#F6D98A",
+    ),
+    "Mapbox GL JS": (
+        ["..###..", ".##A##.", "#AA.AA#", "#AA.AA#", ".#####.", "..###..", "...#..."],
+        "#6FB39C", "#F4EDE4",
+    ),
+    "D3 Geo": (
+        [".#####.", "##A#A##", "#######", "#A#A#A#", "#######", "##A#A##", ".#####."],
+        "#7CB89E", "#E8C98A",
+    ),
+    "Three.js": (
+        ["...#...", ".##.##.", "###A###", "#AA#AA#", "##A#A##", ".##A##.", "...#..."],
+        "#94A8D6", "#F4EDE4",
+    ),
+    "Git": (
+        ["...#...", "..#A#..", ".#####.", "#A#.#A#", ".#####.", "..#A#..", "...#..."],
+        "#DE8268", "#F4EDE4",
+    ),
+    "GitHub": (
+        [".#...#.", ".#####.", "#A#A#A#", "#######", ".#####.", "#.#.#.#", "..#.#.."],
+        "#7F73AD", "#F4EDE4",
+    ),
+    "Android Studio": (
+        [".#...#.", ".#####.", "#A###A#", "#######", "#.###.#", "#.###.#", "..#.#.."],
+        "#7FA97E", "#F4EDE4",
+    ),
+    "pytest": (
+        ["..###..", "...#...", "...#...", "..###..", ".##A##.", "#AAAAA#", "#######"],
+        "#6FB5C9", "#F6CF7A",
+    ),
+    "Vitest": (
+        ["..####.", ".#AAAA.", "#AA#...", ".#AA#..", "...#A#.", "..##...", ".#....."],
+        "#C9A358", "#8BB59E",
+    ),
+}
+
+
+def render_tech_badge(name: str, x: int, y: int, scale: int, o: str, bg: str) -> str:
+    """Render a crisp outlined square socket containing a custom dual-tone pixel emblem."""
+    mat, c1, c2 = TECH_ICONS_7[name]
+    sz = 7 * scale + 4
+    out = [
+        f'<rect x="{x}" y="{y}" width="{sz}" height="{sz}" fill="{o}" shape-rendering="crispEdges"/>',
+        f'<rect x="{x+1}" y="{y+1}" width="{sz-2}" height="{sz-2}" fill="{bg}" shape-rendering="crispEdges"/>',
+        draw_sprite(mat, {"#": c1, "A": c2}, x + 2, y + 2, scale=scale),
+    ]
+    return "".join(out)
+
+
+def build_tech_arsenal(t: dict[str, str]) -> None:
+    """Full-width 900px Retro Pixel Inventory / Hardware Deck (Core Loadout + 2x2 Bays)."""
+    W, H = 900, 388
     is_dark = t["name"] == "Midnight Vinyl"
     o = t["ink"]
-    # Left 560px stack.cfg | Gutter 16px | Right 324px exploring.log
-    lw, gx, rw = 560, 16, 324
-    l_win, (lx, ly, liw, lih) = retro_window_at(
-        0, 0, lw, H, t, "03 · stack.cfg", title_icon="code", title_h=28,
-        right_tag="VERIFIED", show_controls=True, body_fill=t["surface"],
+    win_svg, (ix, iy, iw, ih) = retro_window_at(
+        0, 0, W, H, t, "stack.cfg — inventory_deck", title_icon="code", title_h=28,
+        right_tag="EQUIPPED", show_controls=True, body_fill=t["surface"],
+        right_dot_color=t["secondary"],
     )
-    r_win, (rx, ry, riw, rih) = retro_window_at(
-        lw + gx, 0, rw, H, t, "exploring.log", title_icon="compass", title_h=28,
-        right_tag="LEARNING", show_controls=False, body_fill=t["surface"],
-    )
-    p = [l_win, r_win]
+    p = [win_svg]
 
-    # 2x2 internal sub-panels inside stack.cfg
-    cats = [
-        ("LANGUAGES", "accent", ["C", "Java", "Python", "JavaScript", "TypeScript"]),
-        ("WEB & UI", "secondary", ["HTML5", "CSS3", "Tailwind CSS", "React", "Next.js", "Vite"]),
-        ("BACKEND & GEO", "warm", ["Firebase", "Mapbox GL JS", "D3 Geo", "Three.js"]),
-        ("TOOLS", "accent", ["Git", "GitHub", "pytest", "Android Studio", "Vitest"]),
+    # Exact category bay accents per spec
+    bay_accents = {
+        "lang": ("#A89CE8" if is_dark else "#8E7CC3", "#C7BEF3" if is_dark else "#B1A3DC", "#7E72BF" if is_dark else "#6E5FA0"),
+        "web":  ("#F0B9A8" if is_dark else "#D47E66", "#F6D4C9" if is_dark else "#E6A08C", "#C78E7C" if is_dark else "#A85D48"),
+        "geo":  ("#8BB59E" if is_dark else "#5D8E70", "#AED3BE" if is_dark else "#84B396", "#648E77" if is_dark else "#456E55"),
+        "tool": ("#E8C98A" if is_dark else "#C4924A", "#F4DFB0" if is_dark else "#DBB070", "#B89A5E" if is_dark else "#9A6E30"),
+    }
+
+    # --- LAYER 1: TOP STRIP — CORE LOADOUT · EQUIPPED (6 RPG/OS inventory slots) ---
+    tray_x, tray_y, tray_w, tray_h = ix + 10, iy + 8, iw - 20, 96
+    p.append(beveled_box(tray_x, tray_y, tray_w, tray_h, t["popover"], t["popover_hi"], t["popover_sh"], o, 2))
+    p.append(
+        f'<rect x="{tray_x+12}" y="{tray_y+10}" width="7" height="7" fill="{t["warm"]}" shape-rendering="crispEdges">'
+        f'<animate attributeName="opacity" values="1;0.35;1" dur="2.1s" repeatCount="indefinite"/></rect>'
+    )
+    p.append(f'<text x="{tray_x+25}" y="{tray_y+17}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="0.08em" fill="{t["popover_text"]}">CORE LOADOUT · EQUIPPED</text>')
+    p.append(f'<text x="{tray_x+tray_w-12}" y="{tray_y+17}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t["popover_muted"]}">6 PRIMARY SLOTS</text>')
+
+    core_slots = [
+        ("TypeScript",   "LANG", "lang"),
+        ("React",        "WEB",  "web"),
+        ("Next.js",      "WEB",  "web"),
+        ("Tailwind CSS", "UI",   "web"),
+        ("Python",       "LANG", "lang"),
+        ("Java",         "LANG", "lang"),
     ]
-    cw = (liw - 26) // 2
-    ch = (lih - 26) // 2
-    for idx, (title, ck, items) in enumerate(cats):
+    slot_gap = 10
+    slot_w = (tray_w - 24 - slot_gap * 5) // 6  # ~132px each
+    slot_h = 60
+    for i, (name, role_tag, ak) in enumerate(core_slots):
+        acc, acc_hi, acc_sh = bay_accents[ak]
+        sx = tray_x + 12 + i * (slot_w + slot_gap)
+        sy = tray_y + 26
+        p.append(beveled_box(sx, sy, slot_w, slot_h, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], o, 2))
+        # Glowing top category bar
+        p.append(f'<rect x="{sx+2}" y="{sy+2}" width="{slot_w-4}" height="5" fill="{acc}" shape-rendering="crispEdges"/>')
+        # Tiny corner LED / star dot
+        p.append(f'<rect x="{sx+slot_w-11}" y="{sy+11}" width="5" height="5" fill="{acc}" stroke="{o}" stroke-width="1" shape-rendering="crispEdges"/>')
+        # Crisp 18x18 pixel emblem socket (7x7 @ scale 2 = 14x14 + 4px socket)
+        p.append(render_tech_badge(name, sx + 8, sy + 16, scale=2, o=o, bg=t["popover"] if is_dark else t["surface"]))
+        # Micro category label next to icon
+        p.append(f'<text x="{sx+32}" y="{sy+29}" font-family="{FONT_MONO}" font-size="9" font-weight="700" letter-spacing="0.06em" fill="{t["muted"]}">{role_tag}</text>')
+        # Bold tech name
+        disp_size = 11 if len(name) >= 11 else 12
+        p.append(f'<text x="{sx+9}" y="{sy+50}" font-family="{FONT_MONO}" font-size="{disp_size}" font-weight="700" fill="{t["text"]}">{esc(name)}</text>')
+
+    # --- LAYER 2: 2x2 COLOR-CODED CATEGORY BAYS (ALL 20 VERIFIED TECHNOLOGIES) ---
+    bays = [
+        ("LANGUAGES",     "05", "lang", "code",    ["C", "Java", "Python", "JavaScript", "TypeScript"]),
+        ("WEB & UI",      "06", "web",  "globe",   ["HTML5", "CSS3", "Tailwind CSS", "React", "Next.js", "Vite"]),
+        ("BACKEND & GEO", "04", "geo",  "compass", ["Firebase", "Mapbox GL JS", "D3 Geo", "Three.js"]),
+        ("TOOLS & QA",    "05", "tool", "gear",    ["Git", "GitHub", "Android Studio", "pytest", "Vitest"]),
+    ]
+    by0 = tray_y + tray_h + 10
+    bh_tot = ih - (by0 - iy) - 10
+    bgap_x, bgap_y = 12, 10
+    bw = (iw - 20 - bgap_x) // 2  # ~424px each!
+    bh = (bh_tot - bgap_y) // 2   # ~106px each!
+
+    for idx, (btitle, bcount, ak, bic, items) in enumerate(bays):
         ci, ri = idx % 2, idx // 2
-        cx = lx + 9 + ci * (cw + 8)
-        cy = ly + 9 + ri * (ch + 8)
-        p.append(beveled_box(cx, cy, cw, ch, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], o, 1))
-        p.append(f'<rect x="{cx+2}" y="{cy+2}" width="{cw-4}" height="24" fill="{t["frame"]}" shape-rendering="crispEdges"/>')
-        p.append(f'<rect x="{cx+2}" y="{cy+26}" width="{cw-4}" height="2" fill="{o}" shape-rendering="crispEdges"/>')
-        p.append(f'<rect x="{cx+2}" y="{cy+2}" width="6" height="24" fill="{t[ck]}" shape-rendering="crispEdges"/>')
-        p.append(f'<text x="{cx+15}" y="{cy+18}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="{t["text"]}">{esc(title)}</text>')
-        px, py = cx + 10, cy + 36
-        for item in items:
-            pw = max(int(len(item) * 7.2 + 22), 42)
-            if px + pw > cx + cw - 8:
-                px = cx + 10
-                py += 29
-            p.append(beveled_box(px, py, pw, 22, t["pill_bg"], t["bevel_hi"], t["bevel_sh"], o, 1))
-            p.append(f'<rect x="{px+6}" y="{py+8}" width="5" height="5" fill="{t[ck]}" shape-rendering="crispEdges"/>')
-            p.append(f'<text x="{px+15}" y="{py+15}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t["pill_text"]}">{esc(item)}</text>')
-            px += pw + 6
+        bx = ix + 10 + ci * (bw + bgap_x)
+        by = by0 + ri * (bh + bgap_y)
+        acc, acc_hi, acc_sh = bay_accents[ak]
+        p.append(beveled_box(bx, by, bw, bh, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], o, 2))
+        # Color-coded header strip
+        p.append(f'<rect x="{bx+2}" y="{by+2}" width="{bw-4}" height="28" fill="{t["frame"]}" shape-rendering="crispEdges"/>')
+        p.append(f'<rect x="{bx+2}" y="{by+2}" width="8" height="28" fill="{acc}" shape-rendering="crispEdges"/>')
+        p.append(f'<rect x="{bx+2}" y="{by+30}" width="{bw-4}" height="2" fill="{o}" shape-rendering="crispEdges"/>')
+        # Category icon + bold uppercase label + subtle breathing status LED
+        p.append(draw_sprite(ICONS_12[bic], {"O": o, "A": acc, "F": acc_hi, "S": acc_sh}, bx + 16, by + 8, scale=2))
+        p.append(f'<text x="{bx+44}" y="{by+20}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="{t["text"]}">{esc(btitle)}</text>')
+        p.append(
+            f'<rect x="{bx+bw-58}" y="{by+13}" width="6" height="6" fill="{acc}" stroke="{o}" stroke-width="1" shape-rendering="crispEdges">'
+            f'<animate attributeName="opacity" values="1;0.3;1" dur="{2.0 + idx * 0.35:.2f}s" repeatCount="indefinite"/></rect>'
+        )
+        # Right-aligned count pill
+        p.append(beveled_box(bx + bw - 44, by + 7, 36, 18, acc, acc_hi, acc_sh, o, 1))
+        p.append(f'<text x="{bx+bw-26}" y="{by+19}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t["popover"] if not is_dark else o}">{bcount}</text>')
 
-    # 5 crisp stacked rows inside exploring.log with 16x16 outlined sprites @ 2x!
+        # Tactile 3D beveled keycap tiles inside each bay (2 generous rows!)
+        kx, ky = bx + 12, by + 40
+        for item in items:
+            # Crisp dynamic width sized so every single item fits comfortably on 2 rows
+            kw = max(int(len(item) * 7.6 + 44), 68)
+            if kx + kw > bx + bw - 10:
+                kx = bx + 12
+                ky += 36
+            # Drop shadow lip (chunky tactile keycap feel!)
+            p.append(chamfer_rect(kx + 2, ky + 2, kw, 30, c=2, fill=o))
+            p.append(beveled_box(kx, ky, kw, 29, t["surface"] if is_dark else t["surface_hi"], t["bevel_hi"], acc_sh, o, 1))
+            # Thick 2px bottom shadow lip inside keycap
+            p.append(f'<rect x="{kx+2}" y="{ky+25}" width="{kw-4}" height="2" fill="{acc}" opacity="0.7" shape-rendering="crispEdges"/>')
+            # Custom 14x14 pixel emblem socket + bold label
+            p.append(render_tech_badge(item, kx + 6, ky + 5, scale=2, o=o, bg=t["popover"] if is_dark else t["pill_bg"]))
+            p.append(f'<text x="{kx+30}" y="{ky+18}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{t["text"]}">{esc(item)}</text>')
+            kx += kw + 9
+
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+        f'role="img" aria-label="Full-width Retro Pixel Inventory Deck (stack.cfg): 6 Core Loadout slots plus 2x2 color-coded bays across 20 verified technologies">'
+        f'{"".join(p)}</svg>'
+    )
+    save_svg(os.path.join(t["out_dir"], "tech-arsenal.svg"), svg)
+
+
+def build_exploring_radar(t: dict[str, str]) -> None:
+    """Full-width 5-column horizontal pixel-card dock (900x112) above awards."""
+    W, H = 900, 112
+    o = t["ink"]
+    win_svg, (ix, iy, iw, ih) = retro_window_at(
+        0, 0, W, H, t, "exploring.log — active_tracks", title_icon="compass", title_h=24,
+        right_tag="LEARNING", show_controls=False, body_fill=t["surface"],
+        right_dot_color=t["secondary"],
+    )
+    p = [win_svg]
     tracks = [
-        ("ai",  "Artificial Intelligence", "accent",    4),
-        ("iot", "Internet of Things",      "secondary", 3),
-        ("sec", "Cybersecurity",           "warm",      3),
-        ("swe", "Software Engineering",    "accent",    4),
-        ("num", "Numerical Computing",     "secondary", 4),
+        ("ai",  "AI",            "Intelligence", "accent",    4),
+        ("iot", "IoT",           "Connected",    "secondary", 3),
+        ("sec", "Cybersecurity", "Foundations",  "warm",      3),
+        ("swe", "Software Eng.", "Architecture", "accent",    4),
+        ("num", "Numerical",     "Computing",    "secondary", 4),
     ]
-    rh = (rih - 14 - 4 * 5) // 5  # ~39px per row
-    for i, (spr, label, ck, lvl) in enumerate(tracks):
-        cy = ry + 7 + i * (rh + 5)
-        cx = rx + 8
-        cw_r = riw - 16
-        p.append(beveled_box(cx, cy, cw_r, rh, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], o, 1))
+    gap = 8
+    cw = (iw - 16 - gap * 4) // 5  # ~167px each!
+    ch = ih - 14
+    for i, (spr, l1, l2, ck, lvl) in enumerate(tracks):
+        cx = ix + 8 + i * (cw + gap)
+        cy = iy + 7
+        p.append(beveled_box(cx, cy, cw, ch, t["surface_hi"], t["bevel_hi"], t["bevel_sh"], o, 1))
+        p.append(f'<rect x="{cx+2}" y="{cy+2}" width="{cw-4}" height="4" fill="{t[ck]}" shape-rendering="crispEdges"/>')
         spr_pal = {
             "O": o,
             "B": t[ck],
@@ -1703,21 +1887,22 @@ def build_stack_exploring_bento(t: dict[str, str]) -> None:
             "M": t["cat_ear"],
             "W": t["secondary_hi"],
         }
-        p.append(draw_sprite(SPRITES_16[spr], spr_pal, cx + 6, cy + (rh - 32) // 2 + 1, scale=2))
-        p.append(f'<text x="{cx+46}" y="{cy+17}" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["text"]}">{esc(label)}</text>')
-        # Crisp 5-block pixel meter underneath label
+        p.append(draw_sprite(SPRITES_16[spr], spr_pal, cx + 8, cy + (ch - 32) // 2 + 2, scale=2))
+        p.append(f'<text x="{cx+48}" y="{cy+24}" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["text"]}">{esc(l1)}</text>')
+        p.append(f'<text x="{cx+48}" y="{cy+38}" font-family="{FONT_SANS}" font-size="10" fill="{t["muted"]}">{esc(l2)}</text>')
+        # 5-block star/level meter
         for bi in range(5):
             col = t[ck] if bi < lvl else t["bar_bg"]
-            p.append(f'<rect x="{cx+46+bi*26}" y="{cy+23}" width="22" height="7" fill="{col}" stroke="{o}" stroke-width="1" shape-rendering="crispEdges"/>')
+            p.append(f'<rect x="{cx+48+bi*21}" y="{cy+45}" width="17" height="6" fill="{col}" stroke="{o}" stroke-width="1" shape-rendering="crispEdges"/>')
         if lvl >= 4:
-            p.append(star4_pixel(cx + cw_r - 18, cy + rh // 2 - 1, 2, t["warm"]))
+            p.append(star4_pixel(cx + cw - 12, cy + 16, 2, t["warm"]))
 
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-        f'role="img" aria-label="Tech stack and exploring bento row: 2x2 stack.cfg and 5-track exploring.log with pixel icons">'
+        f'role="img" aria-label="Exploring tracks: AI, Internet of Things, Cybersecurity, Software Engineering, and Numerical Computing">'
         f'{"".join(p)}</svg>'
     )
-    save_svg(os.path.join(t["out_dir"], "stack-exploring-bento.svg"), svg)
+    save_svg(os.path.join(t["out_dir"], "exploring-radar.svg"), svg)
 
 
 # =============================================================================
@@ -1991,13 +2176,15 @@ def generate_theme(key: str) -> None:
         build_nav_tab(t, fname, lbl, ic, ck)
     build_divider(t)
     # Slim section headers
-    build_section_header(t, "header-works.svg",     "02", "projects.dir",  "2x2 SHOWCASE",   "folder", "accent")
-    build_section_header(t, "header-telemetry.svg", "04", "telemetry.log", "DEC 2026 + LIVE","chart",  "secondary")
-    build_section_header(t, "header-exploring.svg", "05", "awards.mem",    "SEFEST · SIC8",  "trophy", "warm")
-    build_section_header(t, "header-connect.svg",   "06", "connect.lnk",   "SAY HELLO",      "mail",   "accent")
-    # Unified Bento canvases
+    build_section_header(t, "header-works.svg",     "02", "projects.dir",  "2x2 SHOWCASE",      "folder", "accent")
+    build_section_header(t, "header-stack.svg",     "03", "stack.cfg",     "20 TOOLS · 4 BAYS", "code",   "accent")
+    build_section_header(t, "header-telemetry.svg", "04", "telemetry.log", "DEC 2026 + LIVE",   "chart",  "secondary")
+    build_section_header(t, "header-exploring.svg", "05", "awards.mem",    "SEFEST · SIC8",     "trophy", "warm")
+    build_section_header(t, "header-connect.svg",   "06", "connect.lnk",   "SAY HELLO",         "mail",   "accent")
+    # Unified Bento + Full-Width Showcases
     build_about_bento(t)
-    build_stack_exploring_bento(t)
+    build_tech_arsenal(t)
+    build_exploring_radar(t)
     # Project cards (real captures @ 2x + crisp pixel-art cards)
     siaga_veil = (22, 25, 38, 28) if key == "dark" else None
     nusa_veil = (234, 227, 213, 24) if key == "light" else None

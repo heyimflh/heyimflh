@@ -141,13 +141,21 @@
   </picture>
 </p>
 
-<!-- 03 · STACK & EXPLORING (Unified Asymmetric Bento Row) -->
+<!-- 03 · STACK (Full-Width Retro Pixel Inventory Deck) -->
 <a id="tech-arsenal"></a>
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-exploring-bento.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/light/stack-exploring-bento.svg">
-    <img src="./assets/stack-exploring-bento.svg" alt="03 Stack and Exploring Bento row: 2x2 stack.cfg verified toolbox paired with 5-track exploring.log featuring outlined pixel icons" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-stack.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/light/header-stack.svg">
+    <img src="./assets/header-stack.svg" alt="03 stack.cfg — 20 tools across 4 bays" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-arsenal.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/light/tech-arsenal.svg">
+    <img src="./assets/tech-arsenal.svg" alt="Full-width Retro Pixel Inventory Deck (stack.cfg): 6 Core Loadout slots plus 2x2 color-coded bays covering Languages, Web and UI, Backend and Geo, and Tools and QA" width="100%">
   </picture>
 </p>
 
@@ -174,18 +182,17 @@
   </picture>
 </p>
 
-<details>
-  <summary><sub><b>View Live Contribution Activity Graph</b></sub></summary>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-live.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/light/activity-live.svg">
+    <img src="./assets/activity-live.svg" alt="Live GitHub activity.scope for heyimflh featuring a 53-week beveled pixel heat-matrix and 12-month pixel EQ spectrum" width="100%">
+  </picture>
+</p>
 
-  <p align="center">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=heyimflh&amp;bg_color=353249&amp;color=A7A2BA&amp;line=A89CE8&amp;point=F0B9A8&amp;area=true&amp;area_color=2D324A&amp;hide_border=false&amp;border_color=161926&amp;title_color=E8E1D9&amp;custom_title=Contribution%20Activity&amp;radius=8">
-      <source media="(prefers-color-scheme: light)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=heyimflh&amp;bg_color=EAE3D5&amp;color=4E647D&amp;line=8E7CC3&amp;point=3A4F6B&amp;area=true&amp;area_color=C8D8F0&amp;hide_border=false&amp;border_color=3A4F6B&amp;title_color=243447&amp;custom_title=Contribution%20Activity&amp;radius=8">
-      <img src="https://github-readme-activity-graph.vercel.app/graph?username=heyimflh&amp;bg_color=353249&amp;color=A7A2BA&amp;line=A89CE8&amp;point=F0B9A8&amp;area=true&amp;area_color=2D324A&amp;hide_border=false&amp;border_color=161926&amp;title_color=E8E1D9&amp;custom_title=Contribution%20Activity&amp;radius=8" alt="Live GitHub Contribution Activity Graph for heyimflh" width="100%">
-    </picture>
-  </p>
-
-</details>
+<p align="center">
+  <sub>Auto-synced daily from public GitHub contributions via GitHub Actions · Snapshot tiles verified Dec 2026.</sub>
+</p>
 
 <p align="center">
   <picture>
@@ -195,13 +202,21 @@
   </picture>
 </p>
 
-<!-- 05 · AWARDS & RECOGNITION -->
+<!-- 05 · EXPLORING & AWARDS -->
 <a id="exploring--awards"></a>
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/header-exploring.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/light/header-exploring.svg">
     <img src="./assets/header-exploring.svg" alt="05 awards.mem — SEFEST 2026 and SIC8 Indonesia" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/exploring-radar.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/light/exploring-radar.svg">
+    <img src="./assets/exploring-radar.svg" alt="Exploring tracks: Artificial Intelligence, Internet of Things, Cybersecurity, Software Engineering, and Numerical Computing" width="100%">
   </picture>
 </p>
 
